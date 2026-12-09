@@ -2,13 +2,17 @@
 const path = require('path')
 const jsonServer = require('json-server')
 
-const PORT = process.env.API_PORT || 3001
+// Hosting platforms (Render) provide PORT; API_PORT / 3001 are for local use.
+const PORT = process.env.PORT || process.env.API_PORT || 3001
+const IS_PROD = process.env.NODE_ENV === 'production'
 const server = jsonServer.create()
 const router = jsonServer.router(path.join(__dirname, 'db.json'))
 const db = router.db
 
-server.use(jsonServer.defaults({ logger: true }))
+server.use(jsonServer.defaults({ logger: !IS_PROD, static: path.join(__dirname, 'public-none') }))
 server.use(jsonServer.bodyParser)
+
+server.get('/health', (req, res) => res.json({ ok: true }))
 
 /**
  * Uniqueness rules per collection. Each entry is a list of field sets;
@@ -56,6 +60,8 @@ server.use((req, res, next) => {
 
 /** Development helper: reload data from db.seed.json (used by `npm run db:reset`). */
 server.post('/__reset', (req, res) => {
+  // Disabled in production unless explicitly allowed, so the public API cannot be wiped.
+  if (IS_PROD && process.env.ALLOW_RESET !== 'true') return res.status(403).json({ message: 'Reset is disabled.' })
   const fs = require('fs')
   const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'db.seed.json'), 'utf8'))
   db.setState(seed).write()
