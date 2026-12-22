@@ -47,7 +47,7 @@ export function AppLayout() {
           </div>
         )}
         <main className="scroll-thin flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-[1440px] p-4 lg:p-6">
+          <div className="mx-auto max-w-[1440px] p-4 md:p-5 lg:p-6">
             <ErrorBoundary resetKey={pathname}>
               <Suspense fallback={<PageLoader />}>
                 <Outlet />

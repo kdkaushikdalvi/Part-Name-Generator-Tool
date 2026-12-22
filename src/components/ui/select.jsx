@@ -1,33 +1,55 @@
-import { ChevronDown } from 'lucide-react'
+﻿import * as SelectPrimitive from '@radix-ui/react-select'
+import { Check, ChevronDown } from 'lucide-react'
 import { cn } from '@/utils/cn'
 
-/**
- * Native select styled like shadcn/ui. Native selects keep full keyboard
- * support (type-ahead, arrows) which data-entry users rely on.
- *
- * options: [{ value, label, disabled }]
- */
-export function Select({ className, options = [], placeholder, invalid, value, ...props }) {
+/** Accessible styled select with smooth, consistent option rendering. */
+export function Select({ className, options = [], placeholder, invalid, value, onChange, disabled, ...props }) {
   return (
-    <div className={cn('relative', className)}>
-      <select
+    <SelectPrimitive.Root
+      value={value == null ? '' : String(value)}
+      disabled={disabled}
+      onValueChange={(nextValue) => onChange?.({ target: { value: nextValue } })}
+    >
+      <SelectPrimitive.Trigger
         aria-invalid={invalid || undefined}
-        value={value ?? ''}
+        disabled={disabled}
         className={cn(
-          'h-9 w-full appearance-none rounded-md border border-input bg-white pl-3 pr-8 text-sm shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:border-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground',
-          (value === '' || value === undefined || value === null) && 'text-muted-foreground',
-          invalid && 'border-destructive',
+          'group flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-slate-200 bg-gradient-to-b from-white to-slate-50/70 px-3.5 text-left text-sm text-slate-700 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md focus-visible:border-blue-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/10 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 disabled:shadow-none data-[placeholder]:text-muted-foreground',
+          className,
+          invalid && 'border-destructive hover:border-destructive focus-visible:border-destructive focus-visible:ring-destructive/10',
         )}
         {...props}
       >
-        {placeholder !== undefined && <option value="">{placeholder}</option>}
-        {options.map((o) => (
-          <option key={o.value} value={o.value} disabled={o.disabled} className="text-foreground">
-            {o.label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-    </div>
+        <SelectPrimitive.Value placeholder={placeholder} />
+        <SelectPrimitive.Icon asChild>
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-500 transition-transform duration-200 group-data-[state=open]:rotate-180">
+            <ChevronDown className="size-3.5" />
+          </span>
+        </SelectPrimitive.Icon>
+      </SelectPrimitive.Trigger>
+      <SelectPrimitive.Portal>
+        <SelectPrimitive.Content
+          position="popper"
+          sideOffset={6}
+          className="z-50 max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 text-slate-700 shadow-xl shadow-slate-900/10 data-[state=open]:animate-[select-enter_160ms_ease-out] data-[state=closed]:animate-[select-exit_120ms_ease-in]"
+        >
+          <SelectPrimitive.Viewport className="scroll-thin p-0.5">
+            {options.map((option) => (
+              <SelectPrimitive.Item
+                key={option.value}
+                value={String(option.value)}
+                disabled={option.disabled}
+                className="relative flex min-h-9 cursor-pointer select-none items-center rounded-lg py-2 pl-3 pr-9 text-sm outline-none transition-colors duration-150 data-[highlighted]:bg-blue-50 data-[highlighted]:text-blue-800 data-[state=checked]:font-semibold data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
+              >
+                <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
+                <SelectPrimitive.ItemIndicator className="absolute right-2.5 inline-flex items-center text-blue-600">
+                  <Check className="size-4" />
+                </SelectPrimitive.ItemIndicator>
+              </SelectPrimitive.Item>
+            ))}
+          </SelectPrimitive.Viewport>
+        </SelectPrimitive.Content>
+      </SelectPrimitive.Portal>
+    </SelectPrimitive.Root>
   )
 }

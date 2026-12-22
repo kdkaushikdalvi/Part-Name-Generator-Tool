@@ -1,11 +1,19 @@
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { ChevronsLeft, ChevronsRight } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, Moon, Sun } from 'lucide-react'
 import { NAV_SECTIONS, APP_ICON as AppIcon } from '@/config/navigation'
 import { cn } from '@/utils/cn'
 import { useSettings } from '@/context/SettingsContext'
 
 export function Sidebar({ collapsed, onToggle, mobileOpen, onNavigate, pendingCount }) {
   const { settings } = useSettings()
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('png.theme') === 'dark')
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode)
+    localStorage.setItem('png.theme', darkMode ? 'dark' : 'light')
+  }, [darkMode])
+
   return (
     <>
       {mobileOpen && <div className="fixed inset-0 z-30 bg-slate-900/40 lg:hidden" onClick={onNavigate} />}
@@ -17,7 +25,7 @@ export function Sidebar({ collapsed, onToggle, mobileOpen, onNavigate, pendingCo
           mobileOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
-        <div className={cn('flex h-14 items-center gap-2.5 border-b border-sidebar-border px-4', collapsed && 'lg:justify-center lg:px-0')}>
+        <div className={cn('flex h-16 items-center gap-2.5 border-b border-sidebar-border px-4', collapsed && 'lg:justify-center lg:px-0')}>
           <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-blue-600 text-white">
             <AppIcon className="size-4.5" />
           </div>
@@ -46,7 +54,7 @@ export function Sidebar({ collapsed, onToggle, mobileOpen, onNavigate, pendingCo
                         title={collapsed ? item.label : undefined}
                         className={({ isActive }) =>
                           cn(
-                            'relative flex h-9 items-center gap-3 rounded-md px-3 text-[13px] font-medium transition-colors',
+                            'relative flex h-10 items-center gap-3 rounded-lg px-3 text-[13px] font-medium transition-all duration-150',
                             isActive
                               ? 'bg-sidebar-accent text-white before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r before:bg-blue-500'
                               : 'text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-white',
@@ -75,6 +83,19 @@ export function Sidebar({ collapsed, onToggle, mobileOpen, onNavigate, pendingCo
           ))}
         </nav>
 
+        <button
+          type="button"
+          onClick={() => setDarkMode((dark) => !dark)}
+          title={collapsed ? `Switch to ${darkMode ? 'light' : 'dark'} theme` : undefined}
+          aria-label={`Switch to ${darkMode ? 'light' : 'dark'} theme`}
+          className={cn(
+            'flex h-10 cursor-pointer items-center gap-2 border-t border-sidebar-border px-4 text-xs text-slate-400 transition-colors hover:bg-sidebar-accent/60 hover:text-white',
+            collapsed && 'lg:justify-center lg:px-0',
+          )}
+        >
+          {darkMode ? <Sun className="size-4 shrink-0" /> : <Moon className="size-4 shrink-0" />}
+          <span className={cn(collapsed && 'lg:hidden')}>Theme · {darkMode ? 'Dark' : 'Light'}</span>
+        </button>
         <button
           type="button"
           onClick={onToggle}

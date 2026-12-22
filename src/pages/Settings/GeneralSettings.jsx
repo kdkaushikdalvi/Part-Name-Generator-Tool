@@ -20,7 +20,6 @@ const TOGGLES = [
   ['requireApproveRemarks', 'Approval remarks required', 'When on, F10 opens the approval dialog instead of approving immediately.'],
   ['allowSelfApproval', 'Allow self-approval', 'Approvers may approve parts they created themselves.'],
   ['allowEditApproved', 'Allow administrators to edit approved parts', 'Approved parts are locked for everyone else.'],
-  ['showUnusedLevels', 'Show unused property levels', 'Display unconfigured Type/L1–L11 slots as disabled fields in the generator.'],
 ]
 
 export function GeneralSettings() {
@@ -95,7 +94,7 @@ export function GeneralSettings() {
                 <div className="text-[13px] font-medium">{label}</div>
                 <div className="text-xs text-muted-foreground">{hint}</div>
               </div>
-              <Switch checked={key === 'showUnusedLevels' ? form[key] !== false : !!form[key]} disabled={ro} onCheckedChange={(v) => set(key, v)} />
+              <Switch checked={!!form[key]} disabled={ro} onCheckedChange={(v) => set(key, v)} />
             </div>
           ))}
           <div className="rounded-md border px-3 py-2.5 md:col-span-2">

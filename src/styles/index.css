@@ -3,14 +3,14 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.5rem;
-  --background: #f4f6f9;
+  --radius: 0.625rem;
+  --background: #f5f7fb;
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
   --popover: #ffffff;
   --popover-foreground: #0f172a;
-  --primary: #1d4ed8;
+  --primary: #2563eb;
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
   --secondary-foreground: #0f172a;
@@ -20,10 +20,10 @@
   --accent-foreground: #0f172a;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #cbd5e1;
+  --border: #e6ebf2;
+  --input: #d7dee8;
   --ring: #3b82f6;
-  --sidebar: #0f1d36;
+  --sidebar: #101d32;
   --sidebar-foreground: #c7d2e3;
   --sidebar-accent: #1b2c4d;
   --sidebar-border: #1e2f4f;
@@ -31,6 +31,23 @@
   --status-warning: #fbb315;
   --status-critical: #dc3c3d;
   --series-1: #257de0;
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #e2e8f0;
+  --card: #111b2d;
+  --card-foreground: #e2e8f0;
+  --popover: #111b2d;
+  --popover-foreground: #e2e8f0;
+  --secondary: #1e293b;
+  --secondary-foreground: #e2e8f0;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #e2e8f0;
+  --border: #3a4a61;
+  --input: #465872;
 }
 
 @theme inline {
@@ -71,10 +88,130 @@
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
     font-size: 14px;
+    background-image:
+      radial-gradient(circle at 85% 0%, rgba(37, 99, 235, 0.035), transparent 24rem),
+      linear-gradient(180deg, #f8fafc 0, var(--background) 18rem);
   }
   ::selection { background: #bfdbfe; }
+  button, input, select, textarea { font: inherit; }
+  button { -webkit-tap-highlight-color: transparent; }
 }
 
 /* thin scrollbars for data-dense screens */
 .scroll-thin { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
 .sidebar-scroll { scrollbar-width: thin; scrollbar-color: #2a3d63 transparent; }
+
+/* ---------------------------------------------------------------------------
+ * Dark theme
+ * Screens are written with light-theme Tailwind colours (slate, white, pale
+ * tints). Rather than overriding class by class, the dark theme remaps the
+ * palette variables those utilities read, so every variant (opacity, hover,
+ * gradients) follows automatically.
+ * ------------------------------------------------------------------------- */
+.dark {
+  color-scheme: dark;
+
+  /* slate: light shades become surfaces, dark shades become text */
+  --color-slate-50: #152033;
+  --color-slate-100: #1c283c;
+  --color-slate-200: #2a3a52;
+  --color-slate-300: #3a4a61;
+  /* 400 / 500 are mid-tones and read on both themes (also used on the sidebar) */
+  --color-slate-600: #b4c0d1;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+
+  /* pale tints (badges, alerts, highlights) become deep tints */
+  --color-blue-50: #12223f;
+  --color-blue-100: #172c52;
+  --color-blue-200: #1e3a6b;
+  --color-emerald-50: #0c2a22;
+  --color-emerald-100: #0f3a2d;
+  --color-emerald-200: #14513d;
+  --color-green-50: #0c2a1a;
+  --color-amber-50: #2e2208;
+  --color-amber-100: #3d2d0a;
+  --color-amber-200: #5a420f;
+  --color-red-50: #2f1316;
+  --color-red-100: #3f171b;
+  --color-red-200: #5c1f25;
+}
+
+.dark body { background: var(--background); color: var(--foreground); }
+
+/* white surfaces (cards, header, inputs, popovers) */
+.dark .bg-white,
+.dark .bg-white\/95 { background-color: var(--card); }
+.dark .from-white { --tw-gradient-from: var(--card); }
+.dark .to-white { --tw-gradient-to: var(--card); }
+
+/* coloured text: the same shades are also solid button colours, so these are
+   overridden as text only */
+.dark :is(.text-blue-600, .text-blue-700, .text-blue-800, .hover\:text-blue-800:hover, .data-\[highlighted\]\:text-blue-800[data-highlighted]) { color: #93c5fd; }
+.dark :is(.text-emerald-600, .text-emerald-700, .text-emerald-800) { color: #6ee7b7; }
+.dark :is(.text-amber-700, .text-amber-800, .text-amber-900) { color: #fcd34d; }
+.dark :is(.text-red-500, .text-red-600, .text-red-700, .text-red-800) { color: #fca5a5; }
+
+/* overlays must stay dark */
+.dark .bg-slate-900\/40 { background-color: rgb(2 6 23 / 0.6); }
+
+.dark ::selection { background: #1e3a6b; }
+.dark .scroll-thin { scrollbar-color: #3a4a61 transparent; }
+.dark table tbody tr:hover { background: #152033; }
+.dark table tbody tr[data-state="selected"] { background: #12223f; }
+
+/* Shared application polish */
+header {
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+  backdrop-filter: blur(12px);
+}
+
+main > div {
+  animation: page-enter 260ms ease-out both;
+}
+
+.sidebar-scroll {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.018), transparent 12rem),
+    var(--sidebar);
+}
+
+table tbody tr {
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+table tbody tr:hover {
+  background: #f8fafc;
+}
+
+table tbody tr[data-state="selected"] {
+  background: #eff6ff;
+  box-shadow: inset 3px 0 0 #3b82f6;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+textarea {
+  border-radius: 0.625rem;
+}
+
+input:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.10);
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes select-enter {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes select-exit {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-3px) scale(0.985); }
+}

@@ -24,7 +24,7 @@ There is no real authentication. Switch user from the profile menu (top right):
 
 | User | Role | Can |
 |---|---|---|
-| Anita Rao | Administrator | Everything, including master data and settings |
+| Kaushik Dalvi | Administrator | Everything, including master data and settings |
 | Vikram Shah | Approver | Approve / reject, create BOC |
 | Rahul Mehta | Part Creator | Create parts, edit/delete own pending or rejected parts |
 

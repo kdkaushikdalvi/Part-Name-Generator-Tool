@@ -1,22 +1,20 @@
-import { useEffect, useState } from 'react'
-import { ArrowRight, Lock } from 'lucide-react'
+﻿import { Lock } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
 import { Select } from '@/components/ui/select'
 import { Label } from '@/components/ui/label'
 import { StepNumber } from './StepNumber'
 
 export function MaterialTypeStep({ materialTypes, loaded, onGo, locked }) {
-  const [selectedId, setSelectedId] = useState(loaded ? String(loaded.id) : '')
-  useEffect(() => setSelectedId(loaded ? String(loaded.id) : ''), [loaded])
-
   const options = materialTypes
-    .filter((m) => m.active !== false || String(m.id) === selectedId)
-    .map((m) => ({ value: String(m.id), label: `${m.code}  –  ${m.name}` }))
+    .filter((m) => m.active !== false || String(m.id) === String(loaded?.id))
+    .map((m) => {
+      const displayCode = m.code === 'HV' || m.code === 'LV' ? `B${m.code}` : m.codeRule?.prefix || m.code
+      return { value: String(m.id), label: `${m.name} (${displayCode})` }
+    })
 
-  const go = () => {
-    const mt = materialTypes.find((m) => String(m.id) === selectedId)
-    if (mt) onGo(mt)
+  const selectMaterialType = (id) => {
+    const materialType = materialTypes.find((m) => String(m.id) === id)
+    if (materialType) onGo(materialType)
   }
 
   return (
@@ -26,26 +24,19 @@ export function MaterialTypeStep({ materialTypes, loaded, onGo, locked }) {
         <CardTitle>Select Material Type</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="flex min-w-[260px] flex-1 flex-col gap-1.5">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-full flex-col gap-1.5 sm:w-72">
             <Label htmlFor="material-type" required>Material Type</Label>
             <Select
               id="material-type"
-              value={selectedId}
+              value={loaded ? String(loaded.id) : ''}
               disabled={locked}
               placeholder="Select material type…"
               options={options}
-              onChange={(e) => setSelectedId(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && go()}
+              onChange={(e) => selectMaterialType(e.target.value)}
             />
           </div>
-          {locked ? (
-            <div className="flex h-9 items-center gap-1.5 text-xs text-muted-foreground"><Lock className="size-3.5" /> Material type cannot change after a part is created.</div>
-          ) : (
-            <Button onClick={go} disabled={!selectedId || (loaded && String(loaded.id) === selectedId)} className="min-w-20">
-              Go <ArrowRight />
-            </Button>
-          )}
+          {locked && <div className="flex h-9 items-center gap-1.5 text-xs text-muted-foreground"><Lock className="size-3.5" /> Material type cannot change after a part is created.</div>}
         </div>
         {loaded?.description && <p className="mt-2 text-xs text-muted-foreground">{loaded.description}</p>}
       </CardContent>

@@ -34,6 +34,11 @@ export function getMaterialTypeConfigs(configurations, materialTypeId) {
     )
 }
 
+/** True when the property is typed in by the user instead of picked from a dropdown. */
+export function isTextInput(config) {
+  return config?.inputType === 'text'
+}
+
 /** Active values of a property configuration, ordered for display. */
 export function getConfigValues(values, configurationId) {
   return (values || [])
@@ -83,7 +88,7 @@ function renderTemplate(template, tokens) {
  * @param {object} args.materialType      material type record (with namingRule)
  * @param {Array}  args.configurations    all property configurations (or just this type's)
  * @param {Array}  args.values            all property values (or just this type's)
- * @param {object} args.selections        { [propertyKey]: valueId }
+ * @param {object} args.selections        { [propertyKey]: valueId } – typed text for text-input properties
  * @param {object} [args.settings]        global settings (defaultNameCase, maxDescriptionLength)
  * @returns {{ description: string, properties: object, missing: Array, warnings: string[], segments: Array }}
  */
@@ -96,10 +101,15 @@ export function generatePartName({ materialType, configurations, values, selecti
   const tokens = { MT_CODE: materialType.code || '', MT_NAME: materialType.name || '' }
 
   for (const config of configs) {
-    const selectedId = selections[config.key]
-    const value = selectedId
-      ? (values || []).find((v) => String(v.id) === String(selectedId) && String(v.propertyConfigurationId) === String(config.id))
-      : null
+    const selected = selections[config.key]
+    let value = null
+    if (isTextInput(config)) {
+      // Free-text property: the typed text is both the value and what goes in the name.
+      const typed = typeof selected === 'string' ? selected.trim() : ''
+      if (typed) value = { id: null, value: typed, abbreviation: '' }
+    } else if (selected) {
+      value = (values || []).find((v) => String(v.id) === String(selected) && String(v.propertyConfigurationId) === String(config.id)) || null
+    }
 
     if (!value) {
       if (config.mandatory) result.missing.push(config)
@@ -149,6 +159,6 @@ export function generatePartName({ materialType, configurations, values, selecti
 export function selectionSignature(materialTypeId, properties = {}) {
   const pairs = Object.keys(properties)
     .sort()
-    .map((k) => `${k}=${properties[k]?.valueId ?? properties[k]}`)
+    .map((k) => `${k}=${properties[k]?.valueId ?? properties[k]?.value ?? properties[k]}`)
   return `${materialTypeId}|${pairs.join('|')}`
 }

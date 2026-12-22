@@ -2,12 +2,12 @@
   "materialTypes": [
     {
       "id": 1,
-      "code": "YERT",
+      "code": "BP",
       "name": "Battery Pack",
       "description": "Finished battery packs",
       "active": true,
       "codeRule": {
-        "prefix": "YERT",
+        "prefix": "BP",
         "separator": "-",
         "padLength": 6,
         "startNumber": 1
@@ -25,12 +25,12 @@
     },
     {
       "id": 2,
-      "code": "YMOD",
+      "code": "M",
       "name": "Module",
       "description": "Battery modules",
       "active": true,
       "codeRule": {
-        "prefix": "YMOD",
+        "prefix": "M",
         "separator": "-",
         "padLength": 6,
         "startNumber": 1
@@ -48,35 +48,12 @@
     },
     {
       "id": 3,
-      "code": "YCEL",
-      "name": "Cell",
-      "description": "Battery cells",
-      "active": true,
-      "codeRule": {
-        "prefix": "YCEL",
-        "separator": "-",
-        "padLength": 6,
-        "startNumber": 1
-      },
-      "namingRule": {
-        "template": "CELL {TYPE} {L1} {L2} {L3} {L4}[ GR-{L5}]",
-        "separator": " ",
-        "prefix": "",
-        "case": "upper",
-        "maxLength": 40
-      },
-      "defaultUomId": 1,
-      "defaultMaterialGroupId": 2,
-      "defaultMaterialSubGroupId": 4
-    },
-    {
-      "id": 4,
-      "code": "YCOP",
-      "name": "Component",
+      "code": "COL",
+      "name": "Part Number",
       "description": "General electrical and mechanical components",
       "active": true,
       "codeRule": {
-        "prefix": "YCOP",
+        "prefix": "COL",
         "separator": "-",
         "padLength": 6,
         "startNumber": 1
@@ -94,12 +71,12 @@
     },
     {
       "id": 5,
-      "code": "YASM",
+      "code": "ASM",
       "name": "Assembly",
       "description": "Sub-assemblies",
       "active": true,
       "codeRule": {
-        "prefix": "YASM",
+        "prefix": "ASM",
         "separator": "-",
         "padLength": 6,
         "startNumber": 1
@@ -116,36 +93,13 @@
       "defaultMaterialSubGroupId": 14
     },
     {
-      "id": 6,
-      "code": "YCOP",
-      "name": "Fastener",
-      "description": "Bolts, screws, nuts and washers",
-      "active": true,
-      "codeRule": {
-        "prefix": "YCOP",
-        "separator": "-",
-        "padLength": 6,
-        "startNumber": 1
-      },
-      "namingRule": {
-        "template": "{TYPE} {L1} {L2}[X{L3}] {L4}[ {L5}]",
-        "separator": " ",
-        "prefix": "",
-        "case": "upper",
-        "maxLength": 40
-      },
-      "defaultUomId": 1,
-      "defaultMaterialGroupId": 6,
-      "defaultMaterialSubGroupId": 15
-    },
-    {
       "id": 7,
-      "code": "YCOP",
-      "name": "BMS",
-      "description": "Battery management systems",
+      "code": "HV",
+      "name": "BMS – HV",
+      "description": "High-voltage battery management systems",
       "active": true,
       "codeRule": {
-        "prefix": "YCOP",
+        "prefix": "HV",
         "separator": "-",
         "padLength": 6,
         "startNumber": 1
@@ -160,6 +114,52 @@
       "defaultUomId": 1,
       "defaultMaterialGroupId": 4,
       "defaultMaterialSubGroupId": 10
+    },
+    {
+      "id": 8,
+      "code": "LV",
+      "name": "BMS – LV",
+      "description": "Low-voltage battery management systems",
+      "active": true,
+      "codeRule": {
+        "prefix": "LV",
+        "separator": "-",
+        "padLength": 6,
+        "startNumber": 1
+      },
+      "namingRule": {
+        "template": "BMS {TYPE} {L1} {L2} {L3}[ {L4}]",
+        "separator": " ",
+        "prefix": "",
+        "case": "upper",
+        "maxLength": 40
+      },
+      "defaultUomId": 1,
+      "defaultMaterialGroupId": 4,
+      "defaultMaterialSubGroupId": 10
+    },
+    {
+      "id": 6,
+      "code": "F",
+      "name": "Fasteners",
+      "description": "Bolts, screws, nuts and washers",
+      "active": true,
+      "codeRule": {
+        "prefix": "F",
+        "separator": "-",
+        "padLength": 6,
+        "startNumber": 1
+      },
+      "namingRule": {
+        "template": "{TYPE} {L1} {L2}[X{L3}] {L4}[ {L5}]",
+        "separator": " ",
+        "prefix": "",
+        "case": "upper",
+        "maxLength": 40
+      },
+      "defaultUomId": 1,
+      "defaultMaterialGroupId": 6,
+      "defaultMaterialSubGroupId": 15
     }
   ],
   "propertyConfigurations": [
@@ -227,7 +227,7 @@
       "code": "APP",
       "mandatory": true,
       "displayOrder": 5,
-      "active": true,
+      "active": false,
       "includeInName": true,
       "useAbbreviation": true,
       "namePrefix": "",
@@ -241,7 +241,7 @@
       "code": "IP",
       "mandatory": false,
       "displayOrder": 6,
-      "active": true,
+      "active": false,
       "includeInName": true,
       "useAbbreviation": true,
       "namePrefix": "",
@@ -255,7 +255,7 @@
       "code": "COOL",
       "mandatory": false,
       "displayOrder": 7,
-      "active": true,
+      "active": false,
       "includeInName": false,
       "useAbbreviation": true,
       "namePrefix": "",
@@ -269,7 +269,7 @@
       "code": "COMM",
       "mandatory": false,
       "displayOrder": 8,
-      "active": true,
+      "active": false,
       "includeInName": false,
       "useAbbreviation": true,
       "namePrefix": "",
@@ -283,7 +283,7 @@
       "code": "MNT",
       "mandatory": false,
       "displayOrder": 9,
-      "active": true,
+      "active": false,
       "includeInName": false,
       "useAbbreviation": true,
       "namePrefix": "",
@@ -297,7 +297,7 @@
       "code": "DSP",
       "mandatory": false,
       "displayOrder": 10,
-      "active": true,
+      "active": false,
       "includeInName": false,
       "useAbbreviation": true,
       "namePrefix": "",
@@ -311,7 +311,7 @@
       "code": "WRT",
       "mandatory": false,
       "displayOrder": 11,
-      "active": true,
+      "active": false,
       "includeInName": false,
       "useAbbreviation": true,
       "namePrefix": "",
@@ -325,7 +325,7 @@
       "code": "CLR",
       "mandatory": false,
       "displayOrder": 12,
-      "active": true,
+      "active": false,
       "includeInName": false,
       "useAbbreviation": true,
       "namePrefix": "",
@@ -423,190 +423,8 @@
       "code": "COOL",
       "mandatory": false,
       "displayOrder": 7,
-      "active": true,
+      "active": false,
       "includeInName": false,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 20,
-      "materialTypeId": 3,
-      "key": "TYPE",
-      "name": "Chemistry",
-      "code": "CHEM",
-      "mandatory": true,
-      "displayOrder": 1,
-      "active": true,
-      "includeInName": true,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 21,
-      "materialTypeId": 3,
-      "key": "L1",
-      "name": "Format",
-      "code": "FMT",
-      "mandatory": true,
-      "displayOrder": 2,
-      "active": true,
-      "includeInName": true,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 22,
-      "materialTypeId": 3,
-      "key": "L2",
-      "name": "Size",
-      "code": "SIZE",
-      "mandatory": true,
-      "displayOrder": 3,
-      "active": true,
-      "includeInName": true,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 23,
-      "materialTypeId": 3,
-      "key": "L3",
-      "name": "Capacity",
-      "code": "CAP",
-      "mandatory": true,
-      "displayOrder": 4,
-      "active": true,
-      "includeInName": true,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 24,
-      "materialTypeId": 3,
-      "key": "L4",
-      "name": "Nominal Voltage",
-      "code": "VOLT",
-      "mandatory": true,
-      "displayOrder": 5,
-      "active": true,
-      "includeInName": true,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 25,
-      "materialTypeId": 3,
-      "key": "L5",
-      "name": "Grade",
-      "code": "GRD",
-      "mandatory": false,
-      "displayOrder": 6,
-      "active": true,
-      "includeInName": true,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 26,
-      "materialTypeId": 3,
-      "key": "L6",
-      "name": "Terminal",
-      "code": "TRM",
-      "mandatory": false,
-      "displayOrder": 7,
-      "active": true,
-      "includeInName": false,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 27,
-      "materialTypeId": 4,
-      "key": "TYPE",
-      "name": "Component Type",
-      "code": "TYP",
-      "mandatory": true,
-      "displayOrder": 1,
-      "active": true,
-      "includeInName": true,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 28,
-      "materialTypeId": 4,
-      "key": "L1",
-      "name": "Material",
-      "code": "MAT",
-      "mandatory": true,
-      "displayOrder": 2,
-      "active": true,
-      "includeInName": true,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 29,
-      "materialTypeId": 4,
-      "key": "L2",
-      "name": "Rating / Size",
-      "code": "RTG",
-      "mandatory": true,
-      "displayOrder": 3,
-      "active": true,
-      "includeInName": true,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 30,
-      "materialTypeId": 4,
-      "key": "L3",
-      "name": "Finish",
-      "code": "FIN",
-      "mandatory": false,
-      "displayOrder": 4,
-      "active": true,
-      "includeInName": true,
-      "useAbbreviation": true,
-      "namePrefix": "",
-      "nameSuffix": ""
-    },
-    {
-      "id": 31,
-      "materialTypeId": 4,
-      "key": "L4",
-      "name": "Length",
-      "code": "LEN",
-      "mandatory": false,
-      "displayOrder": 5,
-      "active": true,
-      "includeInName": true,
-      "useAbbreviation": true,
-      "namePrefix": "L",
-      "nameSuffix": ""
-    },
-    {
-      "id": 32,
-      "materialTypeId": 4,
-      "key": "L5",
-      "name": "Colour",
-      "code": "CLR",
-      "mandatory": false,
-      "displayOrder": 6,
-      "active": true,
-      "includeInName": true,
       "useAbbreviation": true,
       "namePrefix": "",
       "nameSuffix": ""
@@ -829,7 +647,7 @@
       "code": "COMM",
       "mandatory": false,
       "displayOrder": 5,
-      "active": true,
+      "active": false,
       "includeInName": true,
       "useAbbreviation": true,
       "namePrefix": "",
@@ -852,6 +670,104 @@
     {
       "id": 50,
       "materialTypeId": 7,
+      "key": "L6",
+      "name": "Firmware",
+      "code": "FW",
+      "mandatory": false,
+      "displayOrder": 7,
+      "active": true,
+      "includeInName": false,
+      "useAbbreviation": true,
+      "namePrefix": "",
+      "nameSuffix": ""
+    },
+    {
+      "id": 51,
+      "materialTypeId": 8,
+      "key": "TYPE",
+      "name": "BMS Type",
+      "code": "TYP",
+      "mandatory": true,
+      "displayOrder": 1,
+      "active": true,
+      "includeInName": true,
+      "useAbbreviation": true,
+      "namePrefix": "",
+      "nameSuffix": ""
+    },
+    {
+      "id": 52,
+      "materialTypeId": 8,
+      "key": "L1",
+      "name": "Series Count",
+      "code": "SER",
+      "mandatory": true,
+      "displayOrder": 2,
+      "active": true,
+      "includeInName": true,
+      "useAbbreviation": true,
+      "namePrefix": "",
+      "nameSuffix": ""
+    },
+    {
+      "id": 53,
+      "materialTypeId": 8,
+      "key": "L2",
+      "name": "Continuous Current",
+      "code": "CUR",
+      "mandatory": true,
+      "displayOrder": 3,
+      "active": true,
+      "includeInName": true,
+      "useAbbreviation": true,
+      "namePrefix": "",
+      "nameSuffix": ""
+    },
+    {
+      "id": 54,
+      "materialTypeId": 8,
+      "key": "L3",
+      "name": "Chemistry",
+      "code": "CHEM",
+      "mandatory": true,
+      "displayOrder": 4,
+      "active": true,
+      "includeInName": true,
+      "useAbbreviation": true,
+      "namePrefix": "",
+      "nameSuffix": ""
+    },
+    {
+      "id": 55,
+      "materialTypeId": 8,
+      "key": "L4",
+      "name": "Communication",
+      "code": "COMM",
+      "mandatory": false,
+      "displayOrder": 5,
+      "active": false,
+      "includeInName": true,
+      "useAbbreviation": true,
+      "namePrefix": "",
+      "nameSuffix": ""
+    },
+    {
+      "id": 56,
+      "materialTypeId": 8,
+      "key": "L5",
+      "name": "Balancing",
+      "code": "BAL",
+      "mandatory": false,
+      "displayOrder": 6,
+      "active": true,
+      "includeInName": true,
+      "useAbbreviation": true,
+      "namePrefix": "",
+      "nameSuffix": ""
+    },
+    {
+      "id": 57,
+      "materialTypeId": 8,
       "key": "L6",
       "name": "Firmware",
       "code": "FW",
@@ -1447,502 +1363,6 @@
       "value": "Cooling Plate",
       "abbreviation": "CP",
       "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 74,
-      "propertyConfigurationId": 20,
-      "value": "LFP",
-      "abbreviation": "",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 75,
-      "propertyConfigurationId": 20,
-      "value": "NMC 811",
-      "abbreviation": "NMC811",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 76,
-      "propertyConfigurationId": 20,
-      "value": "NMC 622",
-      "abbreviation": "NMC622",
-      "displayOrder": 3,
-      "active": true
-    },
-    {
-      "id": 77,
-      "propertyConfigurationId": 20,
-      "value": "LTO",
-      "abbreviation": "",
-      "displayOrder": 4,
-      "active": true
-    },
-    {
-      "id": 78,
-      "propertyConfigurationId": 20,
-      "value": "NCA",
-      "abbreviation": "",
-      "displayOrder": 5,
-      "active": true
-    },
-    {
-      "id": 79,
-      "propertyConfigurationId": 20,
-      "value": "Sodium Ion",
-      "abbreviation": "NAION",
-      "displayOrder": 6,
-      "active": true
-    },
-    {
-      "id": 80,
-      "propertyConfigurationId": 21,
-      "value": "Prismatic",
-      "abbreviation": "PRS",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 81,
-      "propertyConfigurationId": 21,
-      "value": "Cylindrical",
-      "abbreviation": "CYL",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 82,
-      "propertyConfigurationId": 21,
-      "value": "Pouch",
-      "abbreviation": "PCH",
-      "displayOrder": 3,
-      "active": true
-    },
-    {
-      "id": 83,
-      "propertyConfigurationId": 22,
-      "value": "18650",
-      "abbreviation": "",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 84,
-      "propertyConfigurationId": 22,
-      "value": "21700",
-      "abbreviation": "",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 85,
-      "propertyConfigurationId": 22,
-      "value": "26650",
-      "abbreviation": "",
-      "displayOrder": 3,
-      "active": true
-    },
-    {
-      "id": 86,
-      "propertyConfigurationId": 22,
-      "value": "32140",
-      "abbreviation": "",
-      "displayOrder": 4,
-      "active": true
-    },
-    {
-      "id": 87,
-      "propertyConfigurationId": 22,
-      "value": "46800",
-      "abbreviation": "",
-      "displayOrder": 5,
-      "active": true
-    },
-    {
-      "id": 88,
-      "propertyConfigurationId": 22,
-      "value": "Large Prismatic",
-      "abbreviation": "LP",
-      "displayOrder": 6,
-      "active": true
-    },
-    {
-      "id": 89,
-      "propertyConfigurationId": 23,
-      "value": "2.5 Ah",
-      "abbreviation": "2.5AH",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 90,
-      "propertyConfigurationId": 23,
-      "value": "5 Ah",
-      "abbreviation": "5AH",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 91,
-      "propertyConfigurationId": 23,
-      "value": "6 Ah",
-      "abbreviation": "6AH",
-      "displayOrder": 3,
-      "active": true
-    },
-    {
-      "id": 92,
-      "propertyConfigurationId": 23,
-      "value": "15 Ah",
-      "abbreviation": "15AH",
-      "displayOrder": 4,
-      "active": true
-    },
-    {
-      "id": 93,
-      "propertyConfigurationId": 23,
-      "value": "50 Ah",
-      "abbreviation": "50AH",
-      "displayOrder": 5,
-      "active": true
-    },
-    {
-      "id": 94,
-      "propertyConfigurationId": 23,
-      "value": "105 Ah",
-      "abbreviation": "105AH",
-      "displayOrder": 6,
-      "active": true
-    },
-    {
-      "id": 95,
-      "propertyConfigurationId": 23,
-      "value": "280 Ah",
-      "abbreviation": "280AH",
-      "displayOrder": 7,
-      "active": true
-    },
-    {
-      "id": 96,
-      "propertyConfigurationId": 24,
-      "value": "2.3 V",
-      "abbreviation": "2.3V",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 97,
-      "propertyConfigurationId": 24,
-      "value": "3.2 V",
-      "abbreviation": "3.2V",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 98,
-      "propertyConfigurationId": 24,
-      "value": "3.6 V",
-      "abbreviation": "3.6V",
-      "displayOrder": 3,
-      "active": true
-    },
-    {
-      "id": 99,
-      "propertyConfigurationId": 24,
-      "value": "3.7 V",
-      "abbreviation": "3.7V",
-      "displayOrder": 4,
-      "active": true
-    },
-    {
-      "id": 100,
-      "propertyConfigurationId": 25,
-      "value": "Grade A",
-      "abbreviation": "A",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 101,
-      "propertyConfigurationId": 25,
-      "value": "Grade B",
-      "abbreviation": "B",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 102,
-      "propertyConfigurationId": 26,
-      "value": "Stud",
-      "abbreviation": "STD",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 103,
-      "propertyConfigurationId": 26,
-      "value": "Tab",
-      "abbreviation": "TAB",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 104,
-      "propertyConfigurationId": 26,
-      "value": "Laser Weld",
-      "abbreviation": "LW",
-      "displayOrder": 3,
-      "active": true
-    },
-    {
-      "id": 105,
-      "propertyConfigurationId": 27,
-      "value": "Busbar",
-      "abbreviation": "BUSBAR",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 106,
-      "propertyConfigurationId": 27,
-      "value": "Connector",
-      "abbreviation": "CONN",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 107,
-      "propertyConfigurationId": 27,
-      "value": "Cable",
-      "abbreviation": "CABLE",
-      "displayOrder": 3,
-      "active": true
-    },
-    {
-      "id": 108,
-      "propertyConfigurationId": 27,
-      "value": "Fuse",
-      "abbreviation": "FUSE",
-      "displayOrder": 4,
-      "active": true
-    },
-    {
-      "id": 109,
-      "propertyConfigurationId": 27,
-      "value": "Relay",
-      "abbreviation": "RELAY",
-      "displayOrder": 5,
-      "active": true
-    },
-    {
-      "id": 110,
-      "propertyConfigurationId": 27,
-      "value": "Thermal Pad",
-      "abbreviation": "TPAD",
-      "displayOrder": 6,
-      "active": true
-    },
-    {
-      "id": 111,
-      "propertyConfigurationId": 27,
-      "value": "Lug",
-      "abbreviation": "LUG",
-      "displayOrder": 7,
-      "active": true
-    },
-    {
-      "id": 112,
-      "propertyConfigurationId": 28,
-      "value": "Copper",
-      "abbreviation": "CU",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 113,
-      "propertyConfigurationId": 28,
-      "value": "Aluminium",
-      "abbreviation": "AL",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 114,
-      "propertyConfigurationId": 28,
-      "value": "Nickel",
-      "abbreviation": "NI",
-      "displayOrder": 3,
-      "active": true
-    },
-    {
-      "id": 115,
-      "propertyConfigurationId": 28,
-      "value": "Polycarbonate",
-      "abbreviation": "PC",
-      "displayOrder": 4,
-      "active": true
-    },
-    {
-      "id": 116,
-      "propertyConfigurationId": 28,
-      "value": "Silicone",
-      "abbreviation": "SIL",
-      "displayOrder": 5,
-      "active": true
-    },
-    {
-      "id": 117,
-      "propertyConfigurationId": 29,
-      "value": "10 A",
-      "abbreviation": "10A",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 118,
-      "propertyConfigurationId": 29,
-      "value": "30 A",
-      "abbreviation": "30A",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 119,
-      "propertyConfigurationId": 29,
-      "value": "63 A",
-      "abbreviation": "63A",
-      "displayOrder": 3,
-      "active": true
-    },
-    {
-      "id": 120,
-      "propertyConfigurationId": 29,
-      "value": "100 A",
-      "abbreviation": "100A",
-      "displayOrder": 4,
-      "active": true
-    },
-    {
-      "id": 121,
-      "propertyConfigurationId": 29,
-      "value": "200 A",
-      "abbreviation": "200A",
-      "displayOrder": 5,
-      "active": true
-    },
-    {
-      "id": 122,
-      "propertyConfigurationId": 29,
-      "value": "6 sq.mm",
-      "abbreviation": "6SQMM",
-      "displayOrder": 6,
-      "active": true
-    },
-    {
-      "id": 123,
-      "propertyConfigurationId": 29,
-      "value": "25 sq.mm",
-      "abbreviation": "25SQMM",
-      "displayOrder": 7,
-      "active": true
-    },
-    {
-      "id": 124,
-      "propertyConfigurationId": 29,
-      "value": "50 sq.mm",
-      "abbreviation": "50SQMM",
-      "displayOrder": 8,
-      "active": true
-    },
-    {
-      "id": 125,
-      "propertyConfigurationId": 30,
-      "value": "Tin Plated",
-      "abbreviation": "TP",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 126,
-      "propertyConfigurationId": 30,
-      "value": "Nickel Plated",
-      "abbreviation": "NP",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 127,
-      "propertyConfigurationId": 30,
-      "value": "Bare",
-      "abbreviation": "BARE",
-      "displayOrder": 3,
-      "active": true
-    },
-    {
-      "id": 128,
-      "propertyConfigurationId": 31,
-      "value": "50 mm",
-      "abbreviation": "50MM",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 129,
-      "propertyConfigurationId": 31,
-      "value": "100 mm",
-      "abbreviation": "100MM",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 130,
-      "propertyConfigurationId": 31,
-      "value": "150 mm",
-      "abbreviation": "150MM",
-      "displayOrder": 3,
-      "active": true
-    },
-    {
-      "id": 131,
-      "propertyConfigurationId": 31,
-      "value": "300 mm",
-      "abbreviation": "300MM",
-      "displayOrder": 4,
-      "active": true
-    },
-    {
-      "id": 132,
-      "propertyConfigurationId": 31,
-      "value": "1000 mm",
-      "abbreviation": "1000MM",
-      "displayOrder": 5,
-      "active": true
-    },
-    {
-      "id": 133,
-      "propertyConfigurationId": 32,
-      "value": "Red",
-      "abbreviation": "RED",
-      "displayOrder": 1,
-      "active": true
-    },
-    {
-      "id": 134,
-      "propertyConfigurationId": 32,
-      "value": "Black",
-      "abbreviation": "BLK",
-      "displayOrder": 2,
-      "active": true
-    },
-    {
-      "id": 135,
-      "propertyConfigurationId": 32,
-      "value": "Orange",
-      "abbreviation": "ORG",
-      "displayOrder": 3,
       "active": true
     },
     {
@@ -2584,6 +2004,206 @@
       "abbreviation": "",
       "displayOrder": 3,
       "active": true
+    },
+    {
+      "id": 216,
+      "propertyConfigurationId": 51,
+      "value": "Smart BMS",
+      "abbreviation": "SMART",
+      "displayOrder": 1,
+      "active": true
+    },
+    {
+      "id": 217,
+      "propertyConfigurationId": 51,
+      "value": "Master BMS",
+      "abbreviation": "MASTER",
+      "displayOrder": 2,
+      "active": true
+    },
+    {
+      "id": 218,
+      "propertyConfigurationId": 51,
+      "value": "Slave BMS",
+      "abbreviation": "SLAVE",
+      "displayOrder": 3,
+      "active": true
+    },
+    {
+      "id": 219,
+      "propertyConfigurationId": 51,
+      "value": "Passive BMS",
+      "abbreviation": "PASSIVE",
+      "displayOrder": 4,
+      "active": true
+    },
+    {
+      "id": 220,
+      "propertyConfigurationId": 52,
+      "value": "4S",
+      "abbreviation": "",
+      "displayOrder": 1,
+      "active": true
+    },
+    {
+      "id": 221,
+      "propertyConfigurationId": 52,
+      "value": "8S",
+      "abbreviation": "",
+      "displayOrder": 2,
+      "active": true
+    },
+    {
+      "id": 222,
+      "propertyConfigurationId": 52,
+      "value": "15S",
+      "abbreviation": "",
+      "displayOrder": 3,
+      "active": true
+    },
+    {
+      "id": 223,
+      "propertyConfigurationId": 52,
+      "value": "16S",
+      "abbreviation": "",
+      "displayOrder": 4,
+      "active": true
+    },
+    {
+      "id": 224,
+      "propertyConfigurationId": 52,
+      "value": "20S",
+      "abbreviation": "",
+      "displayOrder": 5,
+      "active": true
+    },
+    {
+      "id": 225,
+      "propertyConfigurationId": 52,
+      "value": "24S",
+      "abbreviation": "",
+      "displayOrder": 6,
+      "active": true
+    },
+    {
+      "id": 226,
+      "propertyConfigurationId": 53,
+      "value": "60 A",
+      "abbreviation": "60A",
+      "displayOrder": 1,
+      "active": true
+    },
+    {
+      "id": 227,
+      "propertyConfigurationId": 53,
+      "value": "100 A",
+      "abbreviation": "100A",
+      "displayOrder": 2,
+      "active": true
+    },
+    {
+      "id": 228,
+      "propertyConfigurationId": 53,
+      "value": "150 A",
+      "abbreviation": "150A",
+      "displayOrder": 3,
+      "active": true
+    },
+    {
+      "id": 229,
+      "propertyConfigurationId": 53,
+      "value": "200 A",
+      "abbreviation": "200A",
+      "displayOrder": 4,
+      "active": true
+    },
+    {
+      "id": 230,
+      "propertyConfigurationId": 54,
+      "value": "LFP",
+      "abbreviation": "",
+      "displayOrder": 1,
+      "active": true
+    },
+    {
+      "id": 231,
+      "propertyConfigurationId": 54,
+      "value": "NMC",
+      "abbreviation": "",
+      "displayOrder": 2,
+      "active": true
+    },
+    {
+      "id": 232,
+      "propertyConfigurationId": 55,
+      "value": "CAN",
+      "abbreviation": "",
+      "displayOrder": 1,
+      "active": true
+    },
+    {
+      "id": 233,
+      "propertyConfigurationId": 55,
+      "value": "RS485",
+      "abbreviation": "",
+      "displayOrder": 2,
+      "active": true
+    },
+    {
+      "id": 234,
+      "propertyConfigurationId": 55,
+      "value": "UART",
+      "abbreviation": "",
+      "displayOrder": 3,
+      "active": true
+    },
+    {
+      "id": 235,
+      "propertyConfigurationId": 55,
+      "value": "Bluetooth",
+      "abbreviation": "BT",
+      "displayOrder": 4,
+      "active": true
+    },
+    {
+      "id": 236,
+      "propertyConfigurationId": 56,
+      "value": "Passive",
+      "abbreviation": "PB",
+      "displayOrder": 1,
+      "active": true
+    },
+    {
+      "id": 237,
+      "propertyConfigurationId": 56,
+      "value": "Active",
+      "abbreviation": "AB",
+      "displayOrder": 2,
+      "active": true
+    },
+    {
+      "id": 238,
+      "propertyConfigurationId": 57,
+      "value": "V1.0",
+      "abbreviation": "",
+      "displayOrder": 1,
+      "active": true
+    },
+    {
+      "id": 239,
+      "propertyConfigurationId": 57,
+      "value": "V1.2",
+      "abbreviation": "",
+      "displayOrder": 2,
+      "active": true
+    },
+    {
+      "id": 240,
+      "propertyConfigurationId": 57,
+      "value": "V2.0",
+      "abbreviation": "",
+      "displayOrder": 3,
+      "active": true
     }
   ],
   "materialGroups": [
@@ -2810,1387 +2430,13 @@
       "active": true
     }
   ],
-  "parts": [
-    {
-      "id": 1,
-      "partCode": "YCEL-000001",
-      "materialTypeId": 3,
-      "materialTypeCode": "YCEL",
-      "materialTypeName": "Cell",
-      "typeValue": "LFP",
-      "properties": {
-        "TYPE": {
-          "configurationId": 20,
-          "name": "Chemistry",
-          "code": "CHEM",
-          "valueId": 74,
-          "value": "LFP",
-          "abbreviation": ""
-        },
-        "L1": {
-          "configurationId": 21,
-          "name": "Format",
-          "code": "FMT",
-          "valueId": 80,
-          "value": "Prismatic",
-          "abbreviation": "PRS"
-        },
-        "L2": {
-          "configurationId": 22,
-          "name": "Size",
-          "code": "SIZE",
-          "valueId": 88,
-          "value": "Large Prismatic",
-          "abbreviation": "LP"
-        },
-        "L3": {
-          "configurationId": 23,
-          "name": "Capacity",
-          "code": "CAP",
-          "valueId": 95,
-          "value": "280 Ah",
-          "abbreviation": "280AH"
-        },
-        "L4": {
-          "configurationId": 24,
-          "name": "Nominal Voltage",
-          "code": "VOLT",
-          "valueId": 97,
-          "value": "3.2 V",
-          "abbreviation": "3.2V"
-        },
-        "L5": {
-          "configurationId": 25,
-          "name": "Grade",
-          "code": "GRD",
-          "valueId": 100,
-          "value": "Grade A",
-          "abbreviation": "A"
-        }
-      },
-      "description": "CELL LFP PRS LP 280AH 3.2V GR-A",
-      "uomId": 1,
-      "materialGroupId": 2,
-      "materialSubGroupId": 4,
-      "status": "APPROVED",
-      "createdAt": "2026-11-27T04:43:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-11-27T09:43:00.000Z",
-      "approvedAt": "2026-11-27T09:43:00.000Z",
-      "approvedBy": 2,
-      "approvedByName": "Vikram Shah",
-      "approvalRemarks": "Verified against cell datasheet.",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 2,
-      "partCode": "YCEL-000002",
-      "materialTypeId": 3,
-      "materialTypeCode": "YCEL",
-      "materialTypeName": "Cell",
-      "typeValue": "NMC 811",
-      "properties": {
-        "TYPE": {
-          "configurationId": 20,
-          "name": "Chemistry",
-          "code": "CHEM",
-          "valueId": 75,
-          "value": "NMC 811",
-          "abbreviation": "NMC811"
-        },
-        "L1": {
-          "configurationId": 21,
-          "name": "Format",
-          "code": "FMT",
-          "valueId": 81,
-          "value": "Cylindrical",
-          "abbreviation": "CYL"
-        },
-        "L2": {
-          "configurationId": 22,
-          "name": "Size",
-          "code": "SIZE",
-          "valueId": 84,
-          "value": "21700",
-          "abbreviation": ""
-        },
-        "L3": {
-          "configurationId": 23,
-          "name": "Capacity",
-          "code": "CAP",
-          "valueId": 90,
-          "value": "5 Ah",
-          "abbreviation": "5AH"
-        },
-        "L4": {
-          "configurationId": 24,
-          "name": "Nominal Voltage",
-          "code": "VOLT",
-          "valueId": 98,
-          "value": "3.6 V",
-          "abbreviation": "3.6V"
-        }
-      },
-      "description": "CELL NMC811 CYL 21700 5AH 3.6V",
-      "uomId": 1,
-      "materialGroupId": 2,
-      "materialSubGroupId": 4,
-      "status": "APPROVED",
-      "createdAt": "2026-11-28T05:56:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-11-28T10:56:00.000Z",
-      "approvedAt": "2026-11-28T10:56:00.000Z",
-      "approvedBy": 2,
-      "approvedByName": "Vikram Shah",
-      "approvalRemarks": "OK",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 3,
-      "partCode": "YMOD-000001",
-      "materialTypeId": 2,
-      "materialTypeCode": "YMOD",
-      "materialTypeName": "Module",
-      "typeValue": "Lithium Iron Phosphate",
-      "properties": {
-        "TYPE": {
-          "configurationId": 13,
-          "name": "Chemistry",
-          "code": "CHEM",
-          "valueId": 49,
-          "value": "Lithium Iron Phosphate",
-          "abbreviation": "LFP"
-        },
-        "L1": {
-          "configurationId": 14,
-          "name": "Cell Format",
-          "code": "FMT",
-          "valueId": 51,
-          "value": "Prismatic",
-          "abbreviation": "PRS"
-        },
-        "L2": {
-          "configurationId": 15,
-          "name": "Series Count",
-          "code": "SER",
-          "valueId": 57,
-          "value": "16S",
-          "abbreviation": ""
-        },
-        "L3": {
-          "configurationId": 16,
-          "name": "Parallel Count",
-          "code": "PAR",
-          "valueId": 58,
-          "value": "1P",
-          "abbreviation": ""
-        },
-        "L4": {
-          "configurationId": 17,
-          "name": "Nominal Voltage",
-          "code": "VOLT",
-          "valueId": 65,
-          "value": "51.2 V",
-          "abbreviation": "51.2V"
-        },
-        "L5": {
-          "configurationId": 18,
-          "name": "Capacity",
-          "code": "CAP",
-          "valueId": 71,
-          "value": "280 Ah",
-          "abbreviation": "280AH"
-        }
-      },
-      "description": "MOD LFP PRS 16S1P 51.2V 280AH",
-      "uomId": 1,
-      "materialGroupId": 2,
-      "materialSubGroupId": 5,
-      "status": "APPROVED",
-      "createdAt": "2026-11-29T07:09:00.000Z",
-      "createdBy": 1,
-      "createdByName": "Anita Rao",
-      "updatedAt": "2026-11-29T12:09:00.000Z",
-      "approvedAt": "2026-11-29T12:09:00.000Z",
-      "approvedBy": 2,
-      "approvedByName": "Vikram Shah",
-      "approvalRemarks": "Approved for ESS line.",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 4,
-      "partCode": "YERT-000001",
-      "materialTypeId": 1,
-      "materialTypeCode": "YERT",
-      "materialTypeName": "Battery Pack",
-      "typeValue": "Lithium Iron Phosphate",
-      "properties": {
-        "TYPE": {
-          "configurationId": 1,
-          "name": "Chemistry",
-          "code": "CHEM",
-          "valueId": 1,
-          "value": "Lithium Iron Phosphate",
-          "abbreviation": "LFP"
-        },
-        "L1": {
-          "configurationId": 2,
-          "name": "Nominal Voltage",
-          "code": "VOLT",
-          "valueId": 7,
-          "value": "51.2 V",
-          "abbreviation": "51.2V"
-        },
-        "L2": {
-          "configurationId": 3,
-          "name": "Capacity",
-          "code": "CAP",
-          "valueId": 14,
-          "value": "280 Ah",
-          "abbreviation": "280AH"
-        },
-        "L3": {
-          "configurationId": 4,
-          "name": "Configuration",
-          "code": "CFG",
-          "valueId": 18,
-          "value": "16S1P",
-          "abbreviation": ""
-        },
-        "L4": {
-          "configurationId": 5,
-          "name": "Application",
-          "code": "APP",
-          "valueId": 23,
-          "value": "Energy Storage",
-          "abbreviation": "ESS"
-        },
-        "L5": {
-          "configurationId": 6,
-          "name": "Enclosure Rating",
-          "code": "IP",
-          "valueId": 27,
-          "value": "IP54",
-          "abbreviation": ""
-        }
-      },
-      "description": "BP LFP 51.2V 280AH 16S1P ESS IP54",
-      "uomId": 1,
-      "materialGroupId": 1,
-      "materialSubGroupId": 2,
-      "status": "APPROVED",
-      "createdAt": "2026-11-30T08:22:00.000Z",
-      "createdBy": 1,
-      "createdByName": "Anita Rao",
-      "updatedAt": "2026-11-30T13:22:00.000Z",
-      "approvedAt": "2026-11-30T13:22:00.000Z",
-      "approvedBy": 2,
-      "approvedByName": "Vikram Shah",
-      "approvalRemarks": "Released to production.",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 5,
-      "partCode": "YCOP-000001",
-      "materialTypeId": 7,
-      "materialTypeCode": "YCOP",
-      "materialTypeName": "BMS",
-      "typeValue": "Smart BMS",
-      "properties": {
-        "TYPE": {
-          "configurationId": 44,
-          "name": "BMS Type",
-          "code": "TYP",
-          "valueId": 191,
-          "value": "Smart BMS",
-          "abbreviation": "SMART"
-        },
-        "L1": {
-          "configurationId": 45,
-          "name": "Series Count",
-          "code": "SER",
-          "valueId": 198,
-          "value": "16S",
-          "abbreviation": ""
-        },
-        "L2": {
-          "configurationId": 46,
-          "name": "Continuous Current",
-          "code": "CUR",
-          "valueId": 204,
-          "value": "200 A",
-          "abbreviation": "200A"
-        },
-        "L3": {
-          "configurationId": 47,
-          "name": "Chemistry",
-          "code": "CHEM",
-          "valueId": 205,
-          "value": "LFP",
-          "abbreviation": ""
-        },
-        "L4": {
-          "configurationId": 48,
-          "name": "Communication",
-          "code": "COMM",
-          "valueId": 207,
-          "value": "CAN",
-          "abbreviation": ""
-        }
-      },
-      "description": "BMS SMART 16S 200A LFP CAN",
-      "uomId": 1,
-      "materialGroupId": 4,
-      "materialSubGroupId": 10,
-      "status": "APPROVED",
-      "createdAt": "2026-12-01T08:35:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-12-01T13:35:00.000Z",
-      "approvedAt": "2026-12-01T13:35:00.000Z",
-      "approvedBy": 2,
-      "approvedByName": "Vikram Shah",
-      "approvalRemarks": "",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 6,
-      "partCode": "YCOP-000002",
-      "materialTypeId": 6,
-      "materialTypeCode": "YCOP",
-      "materialTypeName": "Fastener",
-      "typeValue": "Bolt",
-      "properties": {
-        "TYPE": {
-          "configurationId": 37,
-          "name": "Fastener Type",
-          "code": "TYP",
-          "valueId": 152,
-          "value": "Bolt",
-          "abbreviation": "BOLT"
-        },
-        "L1": {
-          "configurationId": 38,
-          "name": "Head / Style",
-          "code": "HEAD",
-          "valueId": 157,
-          "value": "Hex",
-          "abbreviation": "HEX"
-        },
-        "L2": {
-          "configurationId": 39,
-          "name": "Thread Size",
-          "code": "THD",
-          "valueId": 168,
-          "value": "M8",
-          "abbreviation": ""
-        },
-        "L3": {
-          "configurationId": 40,
-          "name": "Length",
-          "code": "LEN",
-          "valueId": 176,
-          "value": "20 mm",
-          "abbreviation": "20"
-        },
-        "L4": {
-          "configurationId": 41,
-          "name": "Material",
-          "code": "MAT",
-          "valueId": 179,
-          "value": "SS 304",
-          "abbreviation": "SS304"
-        },
-        "L5": {
-          "configurationId": 42,
-          "name": "Grade",
-          "code": "GRD",
-          "valueId": 185,
-          "value": "A2-70",
-          "abbreviation": ""
-        }
-      },
-      "description": "BOLT HEX M8X20 SS304 A2-70",
-      "uomId": 1,
-      "materialGroupId": 6,
-      "materialSubGroupId": 15,
-      "status": "APPROVED",
-      "createdAt": "2026-12-01T09:48:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-12-01T14:48:00.000Z",
-      "approvedAt": "2026-12-01T14:48:00.000Z",
-      "approvedBy": 2,
-      "approvedByName": "Vikram Shah",
-      "approvalRemarks": "",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 7,
-      "partCode": "YCOP-000003",
-      "materialTypeId": 6,
-      "materialTypeCode": "YCOP",
-      "materialTypeName": "Fastener",
-      "typeValue": "Washer",
-      "properties": {
-        "TYPE": {
-          "configurationId": 37,
-          "name": "Fastener Type",
-          "code": "TYP",
-          "valueId": 155,
-          "value": "Washer",
-          "abbreviation": "WASHER"
-        },
-        "L1": {
-          "configurationId": 38,
-          "name": "Head / Style",
-          "code": "HEAD",
-          "valueId": 162,
-          "value": "Plain",
-          "abbreviation": "PLAIN"
-        },
-        "L2": {
-          "configurationId": 39,
-          "name": "Thread Size",
-          "code": "THD",
-          "valueId": 168,
-          "value": "M8",
-          "abbreviation": ""
-        },
-        "L4": {
-          "configurationId": 41,
-          "name": "Material",
-          "code": "MAT",
-          "valueId": 179,
-          "value": "SS 304",
-          "abbreviation": "SS304"
-        }
-      },
-      "description": "WASHER PLAIN M8 SS304",
-      "uomId": 1,
-      "materialGroupId": 6,
-      "materialSubGroupId": 16,
-      "status": "APPROVED",
-      "createdAt": "2026-12-02T04:01:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-12-02T09:01:00.000Z",
-      "approvedAt": "2026-12-02T09:01:00.000Z",
-      "approvedBy": 2,
-      "approvedByName": "Vikram Shah",
-      "approvalRemarks": "",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 8,
-      "partCode": "YCOP-000004",
-      "materialTypeId": 4,
-      "materialTypeCode": "YCOP",
-      "materialTypeName": "Component",
-      "typeValue": "Busbar",
-      "properties": {
-        "TYPE": {
-          "configurationId": 27,
-          "name": "Component Type",
-          "code": "TYP",
-          "valueId": 105,
-          "value": "Busbar",
-          "abbreviation": "BUSBAR"
-        },
-        "L1": {
-          "configurationId": 28,
-          "name": "Material",
-          "code": "MAT",
-          "valueId": 112,
-          "value": "Copper",
-          "abbreviation": "CU"
-        },
-        "L2": {
-          "configurationId": 29,
-          "name": "Rating / Size",
-          "code": "RTG",
-          "valueId": 121,
-          "value": "200 A",
-          "abbreviation": "200A"
-        },
-        "L3": {
-          "configurationId": 30,
-          "name": "Finish",
-          "code": "FIN",
-          "valueId": 125,
-          "value": "Tin Plated",
-          "abbreviation": "TP"
-        },
-        "L4": {
-          "configurationId": 31,
-          "name": "Length",
-          "code": "LEN",
-          "valueId": 130,
-          "value": "150 mm",
-          "abbreviation": "150MM"
-        }
-      },
-      "description": "BUSBAR CU 200A TP L150MM",
-      "uomId": 1,
-      "materialGroupId": 3,
-      "materialSubGroupId": 6,
-      "status": "APPROVED",
-      "createdAt": "2026-12-03T05:14:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-12-03T10:14:00.000Z",
-      "approvedAt": "2026-12-03T10:14:00.000Z",
-      "approvedBy": 2,
-      "approvedByName": "Vikram Shah",
-      "approvalRemarks": "",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 9,
-      "partCode": "YCOP-000005",
-      "materialTypeId": 4,
-      "materialTypeCode": "YCOP",
-      "materialTypeName": "Component",
-      "typeValue": "Fuse",
-      "properties": {
-        "TYPE": {
-          "configurationId": 27,
-          "name": "Component Type",
-          "code": "TYP",
-          "valueId": 108,
-          "value": "Fuse",
-          "abbreviation": "FUSE"
-        },
-        "L1": {
-          "configurationId": 28,
-          "name": "Material",
-          "code": "MAT",
-          "valueId": 115,
-          "value": "Polycarbonate",
-          "abbreviation": "PC"
-        },
-        "L2": {
-          "configurationId": 29,
-          "name": "Rating / Size",
-          "code": "RTG",
-          "valueId": 121,
-          "value": "200 A",
-          "abbreviation": "200A"
-        }
-      },
-      "description": "FUSE PC 200A",
-      "uomId": 1,
-      "materialGroupId": 3,
-      "materialSubGroupId": 8,
-      "status": "REJECTED",
-      "createdAt": "2026-12-04T06:27:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-12-04T11:27:00.000Z",
-      "approvedAt": "2026-12-04T11:27:00.000Z",
-      "approvedBy": 2,
-      "approvedByName": "Vikram Shah",
-      "approvalRemarks": "Fuse body material is incorrect. Please re-check the datasheet.",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 10,
-      "partCode": "YASM-000001",
-      "materialTypeId": 5,
-      "materialTypeCode": "YASM",
-      "materialTypeName": "Assembly",
-      "typeValue": "Busbar Assembly",
-      "properties": {
-        "TYPE": {
-          "configurationId": 33,
-          "name": "Assembly Type",
-          "code": "TYP",
-          "valueId": 136,
-          "value": "Busbar Assembly",
-          "abbreviation": "BUSBAR"
-        },
-        "L1": {
-          "configurationId": 34,
-          "name": "For Product",
-          "code": "PRD",
-          "valueId": 142,
-          "value": "51.2V Pack",
-          "abbreviation": "51.2V PACK"
-        },
-        "L2": {
-          "configurationId": 35,
-          "name": "Revision",
-          "code": "REV",
-          "valueId": 146,
-          "value": "R1",
-          "abbreviation": ""
-        },
-        "L3": {
-          "configurationId": 36,
-          "name": "Variant",
-          "code": "VAR",
-          "valueId": 149,
-          "value": "Standard",
-          "abbreviation": "STD"
-        }
-      },
-      "description": "ASSY BUSBAR FOR 51.2V PACK STD R1",
-      "uomId": 3,
-      "materialGroupId": 5,
-      "materialSubGroupId": 14,
-      "status": "APPROVED",
-      "createdAt": "2026-12-05T06:40:00.000Z",
-      "createdBy": 1,
-      "createdByName": "Anita Rao",
-      "updatedAt": "2026-12-05T11:40:00.000Z",
-      "approvedAt": "2026-12-05T11:40:00.000Z",
-      "approvedBy": 2,
-      "approvedByName": "Vikram Shah",
-      "approvalRemarks": "",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 11,
-      "partCode": "YERT-000002",
-      "materialTypeId": 1,
-      "materialTypeCode": "YERT",
-      "materialTypeName": "Battery Pack",
-      "typeValue": "Nickel Manganese Cobalt",
-      "properties": {
-        "TYPE": {
-          "configurationId": 1,
-          "name": "Chemistry",
-          "code": "CHEM",
-          "valueId": 2,
-          "value": "Nickel Manganese Cobalt",
-          "abbreviation": "NMC"
-        },
-        "L1": {
-          "configurationId": 2,
-          "name": "Nominal Voltage",
-          "code": "VOLT",
-          "valueId": 8,
-          "value": "72 V",
-          "abbreviation": "72V"
-        },
-        "L2": {
-          "configurationId": 3,
-          "name": "Capacity",
-          "code": "CAP",
-          "valueId": 11,
-          "value": "100 Ah",
-          "abbreviation": "100AH"
-        },
-        "L3": {
-          "configurationId": 4,
-          "name": "Configuration",
-          "code": "CFG",
-          "valueId": 20,
-          "value": "24S1P",
-          "abbreviation": ""
-        },
-        "L4": {
-          "configurationId": 5,
-          "name": "Application",
-          "code": "APP",
-          "valueId": 22,
-          "value": "Electric Vehicle",
-          "abbreviation": "EV"
-        },
-        "L5": {
-          "configurationId": 6,
-          "name": "Enclosure Rating",
-          "code": "IP",
-          "valueId": 29,
-          "value": "IP67",
-          "abbreviation": ""
-        }
-      },
-      "description": "BP NMC 72V 100AH 24S1P EV IP67",
-      "uomId": 1,
-      "materialGroupId": 1,
-      "materialSubGroupId": 1,
-      "status": "PENDING",
-      "createdAt": "2026-12-06T07:53:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-12-06T07:53:00.000Z",
-      "approvedAt": null,
-      "approvedBy": null,
-      "approvedByName": null,
-      "approvalRemarks": "",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 12,
-      "partCode": "YCOP-000006",
-      "materialTypeId": 4,
-      "materialTypeCode": "YCOP",
-      "materialTypeName": "Component",
-      "typeValue": "Cable",
-      "properties": {
-        "TYPE": {
-          "configurationId": 27,
-          "name": "Component Type",
-          "code": "TYP",
-          "valueId": 107,
-          "value": "Cable",
-          "abbreviation": "CABLE"
-        },
-        "L1": {
-          "configurationId": 28,
-          "name": "Material",
-          "code": "MAT",
-          "valueId": 112,
-          "value": "Copper",
-          "abbreviation": "CU"
-        },
-        "L2": {
-          "configurationId": 29,
-          "name": "Rating / Size",
-          "code": "RTG",
-          "valueId": 123,
-          "value": "25 sq.mm",
-          "abbreviation": "25SQMM"
-        },
-        "L4": {
-          "configurationId": 31,
-          "name": "Length",
-          "code": "LEN",
-          "valueId": 132,
-          "value": "1000 mm",
-          "abbreviation": "1000MM"
-        },
-        "L5": {
-          "configurationId": 32,
-          "name": "Colour",
-          "code": "CLR",
-          "valueId": 133,
-          "value": "Red",
-          "abbreviation": "RED"
-        }
-      },
-      "description": "CABLE CU 25SQMM L1000MM RED",
-      "uomId": 6,
-      "materialGroupId": 3,
-      "materialSubGroupId": 7,
-      "status": "PENDING",
-      "createdAt": "2026-12-07T09:06:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-12-07T09:06:00.000Z",
-      "approvedAt": null,
-      "approvedBy": null,
-      "approvedByName": null,
-      "approvalRemarks": "",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 13,
-      "partCode": "YCOP-000007",
-      "materialTypeId": 6,
-      "materialTypeCode": "YCOP",
-      "materialTypeName": "Fastener",
-      "typeValue": "Screw",
-      "properties": {
-        "TYPE": {
-          "configurationId": 37,
-          "name": "Fastener Type",
-          "code": "TYP",
-          "valueId": 153,
-          "value": "Screw",
-          "abbreviation": "SCREW"
-        },
-        "L1": {
-          "configurationId": 38,
-          "name": "Head / Style",
-          "code": "HEAD",
-          "valueId": 158,
-          "value": "Socket Head",
-          "abbreviation": "SHC"
-        },
-        "L2": {
-          "configurationId": 39,
-          "name": "Thread Size",
-          "code": "THD",
-          "valueId": 167,
-          "value": "M6",
-          "abbreviation": ""
-        },
-        "L3": {
-          "configurationId": 40,
-          "name": "Length",
-          "code": "LEN",
-          "valueId": 175,
-          "value": "16 mm",
-          "abbreviation": "16"
-        },
-        "L4": {
-          "configurationId": 41,
-          "name": "Material",
-          "code": "MAT",
-          "valueId": 180,
-          "value": "SS 316",
-          "abbreviation": "SS316"
-        }
-      },
-      "description": "SCREW SHC M6X16 SS316",
-      "uomId": 1,
-      "materialGroupId": 6,
-      "materialSubGroupId": 15,
-      "status": "PENDING",
-      "createdAt": "2026-12-08T10:19:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-12-08T10:19:00.000Z",
-      "approvedAt": null,
-      "approvedBy": null,
-      "approvedByName": null,
-      "approvalRemarks": "",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 14,
-      "partCode": "YCOP-000008",
-      "materialTypeId": 7,
-      "materialTypeCode": "YCOP",
-      "materialTypeName": "BMS",
-      "typeValue": "Smart BMS",
-      "properties": {
-        "TYPE": {
-          "configurationId": 44,
-          "name": "BMS Type",
-          "code": "TYP",
-          "valueId": 191,
-          "value": "Smart BMS",
-          "abbreviation": "SMART"
-        },
-        "L1": {
-          "configurationId": 45,
-          "name": "Series Count",
-          "code": "SER",
-          "valueId": 200,
-          "value": "24S",
-          "abbreviation": ""
-        },
-        "L2": {
-          "configurationId": 46,
-          "name": "Continuous Current",
-          "code": "CUR",
-          "valueId": 203,
-          "value": "150 A",
-          "abbreviation": "150A"
-        },
-        "L3": {
-          "configurationId": 47,
-          "name": "Chemistry",
-          "code": "CHEM",
-          "valueId": 206,
-          "value": "NMC",
-          "abbreviation": ""
-        },
-        "L4": {
-          "configurationId": 48,
-          "name": "Communication",
-          "code": "COMM",
-          "valueId": 210,
-          "value": "Bluetooth",
-          "abbreviation": "BT"
-        }
-      },
-      "description": "BMS SMART 24S 150A NMC BT",
-      "uomId": 1,
-      "materialGroupId": 4,
-      "materialSubGroupId": 10,
-      "status": "PENDING",
-      "createdAt": "2026-12-08T03:32:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-12-08T03:32:00.000Z",
-      "approvedAt": null,
-      "approvedBy": null,
-      "approvedByName": null,
-      "approvalRemarks": "",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 15,
-      "partCode": "YCEL-000003",
-      "materialTypeId": 3,
-      "materialTypeCode": "YCEL",
-      "materialTypeName": "Cell",
-      "typeValue": "LFP",
-      "properties": {
-        "TYPE": {
-          "configurationId": 20,
-          "name": "Chemistry",
-          "code": "CHEM",
-          "valueId": 74,
-          "value": "LFP",
-          "abbreviation": ""
-        },
-        "L1": {
-          "configurationId": 21,
-          "name": "Format",
-          "code": "FMT",
-          "valueId": 81,
-          "value": "Cylindrical",
-          "abbreviation": "CYL"
-        },
-        "L2": {
-          "configurationId": 22,
-          "name": "Size",
-          "code": "SIZE",
-          "valueId": 86,
-          "value": "32140",
-          "abbreviation": ""
-        },
-        "L3": {
-          "configurationId": 23,
-          "name": "Capacity",
-          "code": "CAP",
-          "valueId": 92,
-          "value": "15 Ah",
-          "abbreviation": "15AH"
-        },
-        "L4": {
-          "configurationId": 24,
-          "name": "Nominal Voltage",
-          "code": "VOLT",
-          "valueId": 97,
-          "value": "3.2 V",
-          "abbreviation": "3.2V"
-        }
-      },
-      "description": "CELL LFP CYL 32140 15AH 3.2V",
-      "uomId": 1,
-      "materialGroupId": 2,
-      "materialSubGroupId": 4,
-      "status": "REJECTED",
-      "createdAt": "2026-12-08T04:45:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-12-08T09:45:00.000Z",
-      "approvedAt": "2026-12-08T09:45:00.000Z",
-      "approvedBy": 2,
-      "approvedByName": "Vikram Shah",
-      "approvalRemarks": "Duplicate of an existing vendor part; use the existing code.",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    },
-    {
-      "id": 16,
-      "partCode": "YASM-000002",
-      "materialTypeId": 5,
-      "materialTypeCode": "YASM",
-      "materialTypeName": "Assembly",
-      "typeValue": "Wiring Harness",
-      "properties": {
-        "TYPE": {
-          "configurationId": 33,
-          "name": "Assembly Type",
-          "code": "TYP",
-          "valueId": 137,
-          "value": "Wiring Harness",
-          "abbreviation": "HARNESS"
-        },
-        "L1": {
-          "configurationId": 34,
-          "name": "For Product",
-          "code": "PRD",
-          "valueId": 143,
-          "value": "72V Pack",
-          "abbreviation": "72V PACK"
-        },
-        "L2": {
-          "configurationId": 35,
-          "name": "Revision",
-          "code": "REV",
-          "valueId": 145,
-          "value": "R0",
-          "abbreviation": ""
-        }
-      },
-      "description": "ASSY HARNESS FOR 72V PACK R0",
-      "uomId": 3,
-      "materialGroupId": 3,
-      "materialSubGroupId": 7,
-      "status": "PENDING",
-      "createdAt": "2026-12-09T05:58:00.000Z",
-      "createdBy": 3,
-      "createdByName": "Rahul Mehta",
-      "updatedAt": "2026-12-09T05:58:00.000Z",
-      "approvedAt": null,
-      "approvedBy": null,
-      "approvedByName": null,
-      "approvalRemarks": "",
-      "bocCreated": false,
-      "bocNumber": null,
-      "bocCreatedAt": null
-    }
-  ],
-  "approvalHistory": [
-    {
-      "id": 1,
-      "partId": 1,
-      "partCode": "YCEL-000001",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-11-27T04:43:00.000Z"
-    },
-    {
-      "id": 2,
-      "partId": 1,
-      "partCode": "YCEL-000001",
-      "action": "APPROVED",
-      "fromStatus": "PENDING",
-      "toStatus": "APPROVED",
-      "remarks": "Verified against cell datasheet.",
-      "userId": 2,
-      "userName": "Vikram Shah",
-      "timestamp": "2026-11-27T09:43:00.000Z"
-    },
-    {
-      "id": 3,
-      "partId": 2,
-      "partCode": "YCEL-000002",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-11-28T05:56:00.000Z"
-    },
-    {
-      "id": 4,
-      "partId": 2,
-      "partCode": "YCEL-000002",
-      "action": "APPROVED",
-      "fromStatus": "PENDING",
-      "toStatus": "APPROVED",
-      "remarks": "OK",
-      "userId": 2,
-      "userName": "Vikram Shah",
-      "timestamp": "2026-11-28T10:56:00.000Z"
-    },
-    {
-      "id": 5,
-      "partId": 3,
-      "partCode": "YMOD-000001",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 1,
-      "userName": "Anita Rao",
-      "timestamp": "2026-11-29T07:09:00.000Z"
-    },
-    {
-      "id": 6,
-      "partId": 3,
-      "partCode": "YMOD-000001",
-      "action": "APPROVED",
-      "fromStatus": "PENDING",
-      "toStatus": "APPROVED",
-      "remarks": "Approved for ESS line.",
-      "userId": 2,
-      "userName": "Vikram Shah",
-      "timestamp": "2026-11-29T12:09:00.000Z"
-    },
-    {
-      "id": 7,
-      "partId": 4,
-      "partCode": "YERT-000001",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 1,
-      "userName": "Anita Rao",
-      "timestamp": "2026-11-30T08:22:00.000Z"
-    },
-    {
-      "id": 8,
-      "partId": 4,
-      "partCode": "YERT-000001",
-      "action": "APPROVED",
-      "fromStatus": "PENDING",
-      "toStatus": "APPROVED",
-      "remarks": "Released to production.",
-      "userId": 2,
-      "userName": "Vikram Shah",
-      "timestamp": "2026-11-30T13:22:00.000Z"
-    },
-    {
-      "id": 9,
-      "partId": 5,
-      "partCode": "YCOP-000001",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-12-01T08:35:00.000Z"
-    },
-    {
-      "id": 10,
-      "partId": 5,
-      "partCode": "YCOP-000001",
-      "action": "APPROVED",
-      "fromStatus": "PENDING",
-      "toStatus": "APPROVED",
-      "remarks": "",
-      "userId": 2,
-      "userName": "Vikram Shah",
-      "timestamp": "2026-12-01T13:35:00.000Z"
-    },
-    {
-      "id": 11,
-      "partId": 6,
-      "partCode": "YCOP-000002",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-12-01T09:48:00.000Z"
-    },
-    {
-      "id": 12,
-      "partId": 6,
-      "partCode": "YCOP-000002",
-      "action": "APPROVED",
-      "fromStatus": "PENDING",
-      "toStatus": "APPROVED",
-      "remarks": "",
-      "userId": 2,
-      "userName": "Vikram Shah",
-      "timestamp": "2026-12-01T14:48:00.000Z"
-    },
-    {
-      "id": 13,
-      "partId": 7,
-      "partCode": "YCOP-000003",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-12-02T04:01:00.000Z"
-    },
-    {
-      "id": 14,
-      "partId": 7,
-      "partCode": "YCOP-000003",
-      "action": "APPROVED",
-      "fromStatus": "PENDING",
-      "toStatus": "APPROVED",
-      "remarks": "",
-      "userId": 2,
-      "userName": "Vikram Shah",
-      "timestamp": "2026-12-02T09:01:00.000Z"
-    },
-    {
-      "id": 15,
-      "partId": 8,
-      "partCode": "YCOP-000004",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-12-03T05:14:00.000Z"
-    },
-    {
-      "id": 16,
-      "partId": 8,
-      "partCode": "YCOP-000004",
-      "action": "APPROVED",
-      "fromStatus": "PENDING",
-      "toStatus": "APPROVED",
-      "remarks": "",
-      "userId": 2,
-      "userName": "Vikram Shah",
-      "timestamp": "2026-12-03T10:14:00.000Z"
-    },
-    {
-      "id": 17,
-      "partId": 9,
-      "partCode": "YCOP-000005",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-12-04T06:27:00.000Z"
-    },
-    {
-      "id": 18,
-      "partId": 9,
-      "partCode": "YCOP-000005",
-      "action": "REJECTED",
-      "fromStatus": "PENDING",
-      "toStatus": "REJECTED",
-      "remarks": "Fuse body material is incorrect. Please re-check the datasheet.",
-      "userId": 2,
-      "userName": "Vikram Shah",
-      "timestamp": "2026-12-04T11:27:00.000Z"
-    },
-    {
-      "id": 19,
-      "partId": 10,
-      "partCode": "YASM-000001",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 1,
-      "userName": "Anita Rao",
-      "timestamp": "2026-12-05T06:40:00.000Z"
-    },
-    {
-      "id": 20,
-      "partId": 10,
-      "partCode": "YASM-000001",
-      "action": "APPROVED",
-      "fromStatus": "PENDING",
-      "toStatus": "APPROVED",
-      "remarks": "",
-      "userId": 2,
-      "userName": "Vikram Shah",
-      "timestamp": "2026-12-05T11:40:00.000Z"
-    },
-    {
-      "id": 21,
-      "partId": 11,
-      "partCode": "YERT-000002",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-12-06T07:53:00.000Z"
-    },
-    {
-      "id": 22,
-      "partId": 12,
-      "partCode": "YCOP-000006",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-12-07T09:06:00.000Z"
-    },
-    {
-      "id": 23,
-      "partId": 13,
-      "partCode": "YCOP-000007",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-12-08T10:19:00.000Z"
-    },
-    {
-      "id": 24,
-      "partId": 14,
-      "partCode": "YCOP-000008",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-12-08T03:32:00.000Z"
-    },
-    {
-      "id": 25,
-      "partId": 15,
-      "partCode": "YCEL-000003",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-12-08T04:45:00.000Z"
-    },
-    {
-      "id": 26,
-      "partId": 15,
-      "partCode": "YCEL-000003",
-      "action": "REJECTED",
-      "fromStatus": "PENDING",
-      "toStatus": "REJECTED",
-      "remarks": "Duplicate of an existing vendor part; use the existing code.",
-      "userId": 2,
-      "userName": "Vikram Shah",
-      "timestamp": "2026-12-08T09:45:00.000Z"
-    },
-    {
-      "id": 27,
-      "partId": 16,
-      "partCode": "YASM-000002",
-      "action": "CREATED",
-      "fromStatus": null,
-      "toStatus": "PENDING",
-      "remarks": "",
-      "userId": 3,
-      "userName": "Rahul Mehta",
-      "timestamp": "2026-12-09T05:58:00.000Z"
-    }
-  ],
+  "parts": [],
+  "approvalHistory": [],
   "users": [
     {
       "id": 1,
       "username": "admin",
-      "name": "Anita Rao",
+      "name": "Kaushik Dalvi",
       "role": "ADMIN",
       "department": "Engineering",
       "email": "admin@example.com",
@@ -4216,7 +2462,6 @@
     }
   ],
   "settings": {
-    "companyName": "Acme Energy Systems",
     "appName": "Part Name Generator",
     "defaultNameCase": "upper",
     "maxDescriptionLength": 40,

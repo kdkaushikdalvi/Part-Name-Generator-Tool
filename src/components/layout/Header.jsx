@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom'
-import { Bell, ChevronDown, LogOut, Menu, Settings, UserCog, Check } from 'lucide-react'
+import { Bell, ChevronDown, LogOut, Menu, Settings, UserCog, Check, RefreshCw } from 'lucide-react'
+import { useState } from 'react'
+import { toast } from 'sonner'
 import { Breadcrumbs } from './Breadcrumbs'
 import { Button } from '@/components/ui/button'
 import {
@@ -13,17 +15,39 @@ import {
 import { useAuth } from '@/context/AuthContext'
 import { ROLE_LABELS, HISTORY_ACTION_LABELS } from '@/config/constants'
 import { relativeTime } from '@/utils/date'
+import { useParts } from '@/context/PartsContext'
+import { useMasterData } from '@/context/MasterDataContext'
 
 function initials(name = '') {
   return name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()
 }
 
 export function Header({ onMenuClick, pendingCount, activity = [] }) {
-  const { currentUser, users, switchUser } = useAuth()
+  const { currentUser, users, switchUser, reloadUsers } = useAuth()
+  const { refresh } = useParts()
+  const { reload } = useMasterData()
   const navigate = useNavigate()
+  const [clearingCache, setClearingCache] = useState(false)
+
+  const clearCache = async () => {
+    if (clearingCache) return
+    setClearingCache(true)
+    try {
+      if ('caches' in window) {
+        const cacheNames = await window.caches.keys()
+        await Promise.all(cacheNames.map((name) => window.caches.delete(name)))
+      }
+      await Promise.all([refresh(), reload(), reloadUsers()])
+      toast.success('App cache cleared and data refreshed.')
+    } catch {
+      toast.error('Could not clear the app cache. Please try again.')
+    } finally {
+      setClearingCache(false)
+    }
+  }
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b bg-white px-4 lg:px-6">
+    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b border-slate-200/80 bg-white/95 px-4 lg:px-6">
       <Button variant="ghost" size="icon" className="lg:hidden" onClick={onMenuClick} aria-label="Open menu">
         <Menu />
       </Button>
@@ -89,6 +113,10 @@ export function Header({ onMenuClick, pendingCount, activity = [] }) {
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => navigate('/settings')}>
             <Settings /> Settings
+          </DropdownMenuItem>
+          <DropdownMenuItem disabled={clearingCache} onSelect={clearCache}>
+            <RefreshCw className={clearingCache ? 'animate-spin' : ''} />
+            {clearingCache ? 'Refreshing…' : 'Refresh'}
           </DropdownMenuItem>
           <DropdownMenuItem disabled>
             <LogOut /> Sign out

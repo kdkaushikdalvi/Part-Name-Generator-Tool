@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
-import { RotateCcw, Save, Wand2, X } from 'lucide-react'
-import { PageHeader } from '@/components/common/PageHeader'
+import { RotateCcw, Save } from 'lucide-react'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { EmptyState, ErrorState, PageLoader } from '@/components/common/States'
 import { Card } from '@/components/ui/card'
@@ -18,7 +17,7 @@ import { getErrorMessage } from '@/services/api'
 import { PART_STATUS } from '@/config/constants'
 import { MaterialTypeStep } from './MaterialTypeStep'
 import { PropertySelector } from './PropertySelector'
-import { ClassificationStep, CodeStep } from './CodeAndClassification'
+import { CodeStep, DescriptionStep } from './CodeAndClassification'
 import { GeneratedSummary } from './GeneratedSummary'
 import { ReviewDialog } from './ReviewDialog'
 
@@ -130,11 +129,6 @@ export default function PartNameGenerator() {
     if (!gen.isDirty) return gen.resetForm()
     setConfirm({ title: 'Reset form?', description: 'All selected properties and classification values will be cleared.', action: gen.resetForm, label: 'Reset' })
   }
-  const askCancel = () => {
-    const action = () => (editMode ? navigate('/parts') : gen.clearAll())
-    if (!gen.isDirty) return action()
-    setConfirm({ title: 'Discard changes?', description: 'Unsaved changes will be lost.', action, label: 'Discard', variant: 'destructive' })
-  }
   const switchMaterialType = (mt) => {
     if (!gen.isDirty) return gen.loadMaterialType(mt)
     setConfirm({
@@ -146,24 +140,15 @@ export default function PartNameGenerator() {
   }
 
   const propsComplete = gen.materialType && gen.generated.missing.length === 0
-  const classComplete = !!(gen.partCode && gen.generated.description && gen.classification.uomId && gen.classification.materialGroupId && gen.classification.materialSubGroupId)
 
   return (
     <div>
-      <PageHeader
-        icon={Wand2}
-        title={editMode ? `Edit Part ${existing?.partCode}` : 'Part Name Generator'}
-        description={editMode ? 'Update properties and classification. The part code stays the same.' : 'Generate standardized part names and unique part codes.'}
-      />
-
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-4">
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-3">
           <MaterialTypeStep materialTypes={master.materialTypes} loaded={gen.materialType} onGo={switchMaterialType} locked={editMode} />
 
           {!gen.materialType ? (
-            <Card>
-              <EmptyState icon={Wand2} title="Select a material type and click Go" description="The property form for the selected material type will load here." />
-            </Card>
+            null
           ) : (
             <>
               {gen.configs.length === 0 ? (
@@ -179,9 +164,12 @@ export default function PartNameGenerator() {
                   errors={gen.errors}
                   showErrors={gen.showErrors}
                   complete={propsComplete}
-                  showUnused={settings.showUnusedLevels !== false}
                 />
               )}
+              <DescriptionStep
+                description={gen.generated.description}
+                error={gen.showErrors ? gen.errors.description : null}
+              />
               <CodeStep
                 partCode={gen.partCode}
                 nextCode={gen.nextCode}
@@ -190,30 +178,18 @@ export default function PartNameGenerator() {
                 editMode={editMode}
                 error={gen.showErrors ? gen.errors.partCode : null}
                 onRefresh={() => gen.refreshNextCode(gen.materialType)}
+                disabled={!propsComplete}
                 onGenerate={async () => {
                   const r = await gen.generateCode()
                   if (r.ok) toast.success(`Part code ${r.code} generated.`)
                   else toast.error(r.reason)
                 }}
               />
-              <ClassificationStep
-                partCode={gen.partCode}
-                classification={gen.classification}
-                onChange={gen.setClassificationField}
-                description={gen.generated.description}
-                uoms={master.uoms}
-                groups={master.materialGroups}
-                subGroups={master.materialSubGroups}
-                errors={gen.errors}
-                showErrors={gen.showErrors}
-                complete={classComplete}
-              />
 
-              <Card className="flex flex-wrap items-center justify-end gap-2 px-5 py-3">
+              <Card className="flex flex-wrap items-center justify-end gap-2 px-4 py-2.5">
                 <span className="mr-auto text-xs text-muted-foreground">Step 5 · Save sends the part for approval.</span>
-                <Button variant="outline" onClick={askCancel}><X /> Cancel</Button>
                 <Button variant="outline" onClick={askReset}><RotateCcw /> Reset</Button>
-                <Button onClick={startReview}><Save /> Save</Button>
+                {gen.partCode && <Button variant="success" onClick={startReview}><Save />Send for Approval</Button>}
               </Card>
             </>
           )}

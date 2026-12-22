@@ -46,7 +46,6 @@ export default function PendingApprovals() {
       <PageHeader
         icon={Clock}
         title="Pending Approvals"
-        description="Review newly generated parts. Approved parts become available for BOC creation."
         actions={
           permissions.isApprover && (
             <>
@@ -71,7 +70,7 @@ export default function PendingApprovals() {
         <div className="flex flex-wrap items-center gap-3 border-b p-4">
           <SearchInput value={text} onChange={setText} placeholder="Search part code or description…" className="w-full sm:w-80" />
           <Select value={materialTypeId} onChange={(e) => setMaterialTypeId(e.target.value)} placeholder="All material types" className="w-full sm:w-56"
-            options={master.materialTypes.map((m) => ({ value: String(m.id), label: `${m.code} – ${m.name}` }))} />
+            options={master.materialTypes.map((m) => ({ value: String(m.id), label: `${m.name} (${m.codeRule?.prefix || m.code})` }))} />
           <div className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             <span>Click a row to select it, then</span>
             <span className="flex items-center gap-1"><Kbd>F10</Kbd> approve</span>

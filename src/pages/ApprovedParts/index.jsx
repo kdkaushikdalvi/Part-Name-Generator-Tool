@@ -67,7 +67,7 @@ export default function ApprovedParts() {
           <div className="flex flex-col gap-1.5">
             <Label>Material Type</Label>
             <Select value={f.materialTypeId} onChange={set('materialTypeId')} placeholder="All material types"
-              options={master.materialTypes.map((m) => ({ value: String(m.id), label: `${m.code} – ${m.name}` }))} />
+              options={master.materialTypes.map((m) => ({ value: String(m.id), label: `${m.name} (${m.codeRule?.prefix || m.code})` }))} />
           </div>
           <div className="flex flex-col gap-1.5">
             <Label>BOC</Label>
@@ -101,7 +101,7 @@ export default function ApprovedParts() {
             <PartsTable
               parts={pg.pageItems}
               offset={pg.offset}
-              columns={['serial', 'partCode', 'materialType', 'description', 'uom', 'group', 'subGroup', 'approvedAt', 'boc', 'actions']}
+              columns={['serial', 'partCode', 'materialType', 'description', 'approvedAt', 'boc', 'actions']}
               onOpen={open.view}
               selectedIds={permissions.canCreateBoc ? sel.selectedIds : undefined}
               onToggleSelect={sel.toggle}

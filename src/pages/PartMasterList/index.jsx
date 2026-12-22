@@ -10,7 +10,6 @@ import { PartsTable } from '@/components/tables/PartsTable'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Select } from '@/components/ui/select'
-import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useParts } from '@/context/PartsContext'
 import { useMasterData } from '@/context/MasterDataContext'
@@ -22,7 +21,7 @@ import { downloadCsv } from '@/utils/csv'
 import { toInputDate } from '@/utils/date'
 import { PART_STATUS_LABELS } from '@/config/constants'
 
-const INITIAL = { partCode: '', description: '', materialTypeId: '', status: '', from: '', to: '' }
+const INITIAL = { partCode: '', description: '', materialTypeId: '', status: '' }
 
 export default function PartMasterList() {
   const { parts, loading, error, refresh } = useParts()
@@ -59,10 +58,10 @@ export default function PartMasterList() {
       />
 
       <Card>
-        <div className="grid grid-cols-1 gap-3 border-b p-4 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="grid grid-cols-1 gap-3 border-b p-4 sm:grid-cols-2 lg:grid-cols-5">
           <div className="flex flex-col gap-1.5">
             <Label>Part Code</Label>
-            <SearchInput value={f.partCode} onChange={set('partCode')} placeholder="e.g. YCEL-0001" />
+            <SearchInput value={f.partCode} onChange={set('partCode')} placeholder="e.g. BP-000001" />
           </div>
           <div className="flex flex-col gap-1.5 lg:col-span-2">
             <Label>Description</Label>
@@ -71,19 +70,12 @@ export default function PartMasterList() {
           <div className="flex flex-col gap-1.5">
             <Label>Material Type</Label>
             <Select value={f.materialTypeId} onChange={set('materialTypeId')} placeholder="All material types"
-              options={master.materialTypes.map((m) => ({ value: String(m.id), label: `${m.code} – ${m.name}` }))} />
+              options={master.materialTypes.map((m) => ({ value: String(m.id), label: `${m.name} (${m.codeRule?.prefix || m.code})` }))} />
           </div>
           <div className="flex flex-col gap-1.5">
             <Label>Approval Status</Label>
             <Select value={f.status} onChange={set('status')} placeholder="All statuses"
               options={Object.entries(PART_STATUS_LABELS).map(([value, label]) => ({ value, label }))} />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label>Created Between</Label>
-            <div className="flex items-center gap-1">
-              <Input type="date" value={f.from} max={f.to || undefined} onChange={set('from')} className="px-2" aria-label="From date" />
-              <Input type="date" value={f.to} min={f.from || undefined} onChange={set('to')} className="px-2" aria-label="To date" />
-            </div>
           </div>
         </div>
         <div className="flex items-center justify-between px-4 py-2 text-[13px] text-muted-foreground">

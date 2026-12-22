@@ -16,7 +16,7 @@ import { useParts } from '@/context/PartsContext'
 import { useSettings } from '@/context/SettingsContext'
 import { usePermissions } from '@/hooks/usePermissions'
 import { getErrorMessage, propertyConfigurationsApi, propertyValuesApi } from '@/services/api'
-import { generatePartName } from '@/services/partNameService'
+import { generatePartName, isTextInput } from '@/services/partNameService'
 import { PROPERTY_KEYS } from '@/config/constants'
 import { cn } from '@/utils/cn'
 
@@ -60,7 +60,8 @@ export function PropertyConfigSettings() {
     const selections = {}
     for (const c of configs) {
       const v = master.propertyValues.filter((x) => x.propertyConfigurationId === c.id && x.active !== false).sort((a, b) => a.displayOrder - b.displayOrder)[0]
-      if (v) selections[c.key] = v.id
+      if (isTextInput(c)) selections[c.key] = '100'
+      else if (v) selections[c.key] = v.id
     }
     return generatePartName({ materialType, configurations: master.propertyConfigurations, values: master.propertyValues, selections, settings }).description
   }, [materialType, configs, master.propertyConfigurations, master.propertyValues, settings])
@@ -74,6 +75,11 @@ export function PropertyConfigSettings() {
     { name: 'name', label: 'Property Name', required: true, maxLength: 40, placeholder: 'e.g. Nominal Voltage' },
     { name: 'code', label: 'Property Code', required: true, uppercase: true, maxLength: 10, placeholder: 'e.g. VOLT' },
     { name: 'displayOrder', label: 'Display Order', type: 'number', required: true },
+    {
+      name: 'inputType', label: 'Input Type', type: 'select', required: true,
+      options: [{ value: 'select', label: 'Dropdown (pick from values)' }, { value: 'text', label: 'Text input (typed by user)' }],
+      hint: 'Text input ignores the value list; the typed text goes into the description.',
+    },
     { name: 'namePrefix', label: 'Name Prefix', maxLength: 10, hint: 'Text placed before the value in the description.' },
     { name: 'nameSuffix', label: 'Name Suffix', maxLength: 10, hint: 'Text placed after the value.' },
     { name: 'mandatory', label: 'Mandatory', type: 'switch', hint: 'Required before a code can be generated.' },
@@ -118,7 +124,7 @@ export function PropertyConfigSettings() {
         <CardContent className="flex flex-wrap items-end gap-4 py-4">
           <div className="flex w-full flex-col gap-1.5 sm:w-72">
             <Label>Material Type</Label>
-            <Select value={mtId} onChange={(e) => setMtId(e.target.value)} options={master.materialTypes.map((m) => ({ value: String(m.id), label: `${m.code} – ${m.name}` }))} />
+            <Select value={mtId} onChange={(e) => setMtId(e.target.value)} options={master.materialTypes.map((m) => ({ value: String(m.id), label: `${m.name} (${m.codeRule?.prefix || m.code})` }))} />
           </div>
           {sample !== null && (
             <div className="min-w-0 flex-1">
@@ -138,7 +144,7 @@ export function PropertyConfigSettings() {
             </div>
             {!ro && (
               <Button size="sm" disabled={!materialType || usedKeys.length >= PROPERTY_KEYS.length}
-                onClick={() => setEditingConfig({ materialTypeId: Number(mtId), displayOrder: (configs.at(-1)?.displayOrder ?? 0) + 1, mandatory: false, includeInName: true, useAbbreviation: true, active: true, key: PROPERTY_KEYS.find((k) => !usedKeys.includes(k)) })}>
+                onClick={() => setEditingConfig({ materialTypeId: Number(mtId), inputType: 'select', displayOrder: (configs.at(-1)?.displayOrder ?? 0) + 1, mandatory: false, includeInName: true, useAbbreviation: true, active: true, key: PROPERTY_KEYS.find((k) => !usedKeys.includes(k)) })}>
                 <Plus /> Add Property
               </Button>
             )}
@@ -177,6 +183,7 @@ export function PropertyConfigSettings() {
                         <div className="flex flex-wrap gap-1">
                           {c.mandatory ? <Badge variant="default">Mandatory</Badge> : <Badge variant="secondary">Optional</Badge>}
                           {c.includeInName === false && <Badge variant="outline">Not in name</Badge>}
+                          {isTextInput(c) && <Badge variant="outline">Text input</Badge>}
                           {c.active === false && <Badge variant="secondary">Inactive</Badge>}
                         </div>
                       </TableCell>
@@ -264,7 +271,7 @@ export function PropertyConfigSettings() {
         title={editingConfig?.id ? `Edit Property ${editingConfig.key}` : `Add Property – ${materialType?.name}`}
         size="lg"
         fields={configFields(editingConfig)}
-        initialValues={editingConfig}
+        initialValues={editingConfig && { inputType: 'select', ...editingConfig }}
         onSubmit={async (f) => {
           const payload = { ...editingConfig, ...f, materialTypeId: Number(mtId) }
           if (editingConfig.id) await propertyConfigurationsApi.update(editingConfig.id, payload)

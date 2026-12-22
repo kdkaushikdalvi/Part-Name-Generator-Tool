@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useMasterData } from '@/context/MasterDataContext'
 import { useSettings } from '@/context/SettingsContext'
-import { generatePartName, getMaterialTypeConfigs } from '@/services/partNameService'
+import { generatePartName, getMaterialTypeConfigs, isTextInput } from '@/services/partNameService'
 import { getNextPartCode } from '@/services/partCodeService'
 import { getErrorMessage } from '@/services/api'
 
@@ -16,7 +16,7 @@ export function usePartGenerator() {
   const { settings } = useSettings()
 
   const [materialType, setMaterialType] = useState(null) // loaded via "Go"
-  const [selections, setSelections] = useState({}) // { TYPE: valueId, L1: valueId, ... }
+  const [selections, setSelections] = useState({}) // { TYPE: valueId, L1: valueId, ... } – typed text for text-input properties
   const [classification, setClassification] = useState(EMPTY_CLASSIFICATION)
   const [partCode, setPartCode] = useState('')
   const [nextCode, setNextCode] = useState(null)
@@ -80,7 +80,13 @@ export function usePartGenerator() {
   const loadPart = useCallback((part, mt) => {
     setMaterialType(mt)
     const sel = {}
-    for (const [key, v] of Object.entries(part.properties || {})) if (v?.valueId) sel[key] = v.valueId
+    const typedKeys = new Set(
+      getMaterialTypeConfigs(master.propertyConfigurations, mt?.id).filter(isTextInput).map((c) => c.key),
+    )
+    for (const [key, v] of Object.entries(part.properties || {})) {
+      if (typedKeys.has(key)) { if (v?.value) sel[key] = String(v.value) }
+      else if (v?.valueId) sel[key] = v.valueId
+    }
     setSelections(sel)
     setClassification({
       uomId: String(part.uomId ?? ''),
@@ -90,7 +96,7 @@ export function usePartGenerator() {
     setPartCode(part.partCode)
     setNextCode(null)
     setShowErrors(false)
-  }, [])
+  }, [master.propertyConfigurations])
 
   const setSelection = useCallback((key, valueId) => {
     setSelections((s) => {
@@ -146,12 +152,14 @@ export function usePartGenerator() {
     const e = {}
     for (const m of generated.missing) e[m.key] = `${m.name} is required.`
     if (!partCode) e.partCode = 'Click "Generate Code" to assign a part code.'
-    if (!classification.uomId) e.uomId = 'Select a UOM.'
-    if (!classification.materialGroupId) e.materialGroupId = 'Select a material group.'
-    if (!classification.materialSubGroupId) e.materialSubGroupId = 'Select a material sub group.'
+    // Classification is not shown on the form: it comes from the material type's defaults.
+    const fix = `Set a default in Settings → Material Types for ${materialType?.name ?? 'this material type'}.`
+    if (!classification.uomId) e.uomId = `No default UOM. ${fix}`
+    if (!classification.materialGroupId) e.materialGroupId = `No default material group. ${fix}`
+    if (!classification.materialSubGroupId) e.materialSubGroupId = `No default material sub group. ${fix}`
     if (!generated.description) e.description = 'The description is generated from the selected properties.'
     return e
-  }, [generated, partCode, classification])
+  }, [generated, partCode, classification, materialType])
 
   const isDirty = Object.keys(selections).length > 0 || !!partCode
 

@@ -82,7 +82,7 @@ export default function PartSearch() {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <FormField label="Material Type" htmlFor="s-mt">
                 <Select id="s-mt" value={form.materialTypeId} onChange={set('materialTypeId')} placeholder="All material types"
-                  options={master.materialTypes.map((m) => ({ value: String(m.id), label: `${m.code} – ${m.name}` }))} />
+                  options={master.materialTypes.map((m) => ({ value: String(m.id), label: `${m.name} (${m.codeRule?.prefix || m.code})` }))} />
               </FormField>
               <FormField label="Part Code" htmlFor="s-code">
                 <Input id="s-code" value={form.partCode} onChange={set('partCode')} placeholder="Full or partial code" className="font-mono" />

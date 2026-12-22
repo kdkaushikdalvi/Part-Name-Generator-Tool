@@ -1,12 +1,11 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Checkbox } from '@/components/ui/checkbox'
 import { StatusBadge } from '@/components/common/StatusBadge'
-import { useMasterData } from '@/context/MasterDataContext'
 import { formatDate } from '@/utils/date'
 import { cn } from '@/utils/cn'
 
 const ALL_COLUMNS = [
-  'serial', 'partCode', 'materialType', 'type', 'description', 'uom', 'group', 'subGroup', 'createdAt', 'createdBy', 'approvedAt', 'boc', 'status', 'actions',
+  'serial', 'partCode', 'materialType', 'type', 'description', 'createdAt', 'createdBy', 'approvedAt', 'boc', 'status', 'actions',
 ]
 
 /**
@@ -28,7 +27,6 @@ export function PartsTable({
   isSelectable = () => true,
   renderActions,
 }) {
-  const { uomLabel, groupLabel, subGroupLabel } = useMasterData()
   const show = (c) => columns.includes(c)
   const selectable = !!selectedIds
   const selectableRows = parts.filter(isSelectable)
@@ -53,9 +51,6 @@ export function PartsTable({
           {show('materialType') && <TableHead>Material Type</TableHead>}
           {show('type') && <TableHead>Type</TableHead>}
           {show('description') && <TableHead className="min-w-[260px]">Part Description</TableHead>}
-          {show('uom') && <TableHead>UOM</TableHead>}
-          {show('group') && <TableHead>Material Group</TableHead>}
-          {show('subGroup') && <TableHead>Material Sub Group</TableHead>}
           {show('createdAt') && <TableHead>Created</TableHead>}
           {show('createdBy') && <TableHead>Created By</TableHead>}
           {show('approvedAt') && <TableHead>Approved</TableHead>}
@@ -105,9 +100,6 @@ export function PartsTable({
               )}
               {show('type') && <TableCell className="whitespace-nowrap">{p.typeValue || '—'}</TableCell>}
               {show('description') && <TableCell className="font-medium text-slate-800">{p.description}</TableCell>}
-              {show('uom') && <TableCell>{uomLabel(p.uomId)}</TableCell>}
-              {show('group') && <TableCell className="whitespace-nowrap">{groupLabel(p.materialGroupId)}</TableCell>}
-              {show('subGroup') && <TableCell className="whitespace-nowrap">{subGroupLabel(p.materialSubGroupId)}</TableCell>}
               {show('createdAt') && <TableCell className="whitespace-nowrap tabular-nums">{formatDate(p.createdAt)}</TableCell>}
               {show('createdBy') && <TableCell className="whitespace-nowrap">{p.createdByName || '—'}</TableCell>}
               {show('approvedAt') && (

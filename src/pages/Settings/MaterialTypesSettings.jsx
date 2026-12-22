@@ -55,7 +55,7 @@ export function MaterialTypesSettings() {
   const ro = !perms.canManageMasterData
 
   const fields = useMemo(() => [
-    { name: 'code', label: 'Material Type Code', required: true, uppercase: true, maxLength: 8, hint: 'Several types may share a code (e.g. YCOP).' },
+    { name: 'code', label: 'Material Type Code', required: true, uppercase: true, maxLength: 8, hint: 'Several types may share a code (e.g. BMS – HV and BMS – LV could both use one).' },
     { name: 'name', label: 'Material Type Name', required: true, maxLength: 40 },
     { name: 'description', label: 'Description', full: true, maxLength: 120 },
     { name: 'prefix', label: 'Code Prefix', required: true, uppercase: true, maxLength: 10, hint: 'Types with the same prefix share one number series.' },
